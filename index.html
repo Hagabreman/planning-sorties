@@ -809,7 +809,7 @@
             <label for="carnetNomPilote">Nom du skipper</label>
             <input type="text" id="carnetNomPilote" placeholder="Ex. : Michel" />
 
-            <label for="carnetCommentGeneral">Commentaire général / Météo</label>
+            <label for="carnetCommentGeneral">Commentaires selon vos envies </label>
             <textarea id="carnetCommentGeneral" maxlength="1000" placeholder="Vent, mer, déroulement..."></textarea>
 
             <label for="carnetCommentTechnique">Événements techniques</label>
@@ -1724,7 +1724,7 @@
         const addLine = (t) => { const d = document.createElement("li"); d.textContent = t; ul.appendChild(d); };
         addLine(`- Skipper : ${s.nomPilote || "Non renseigné"}`);
         const dG = document.createElement("li");
-        dG.textContent = "- Commentaire général / Météo :";
+        dG.textContent = "- Commentaires selon vos envies :";
         const vG = document.createElement("div");
         vG.className = "carnet-subvalue";
         vG.textContent = s.commentaireGeneral || "Non renseigné";
