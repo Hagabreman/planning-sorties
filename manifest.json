@@ -1,12 +1,12 @@
 {
-  "name": "Planification des Sorties",
-  "short_name": "Sorties",
-  "description": "Gestion des sorties et des moyens communs",
+  "name": "Planification des Sorties Voilier",
+  "short_name": "Sorties Voilier",
+  "description": "Gestion des sorties en voilier, réservations de places et carnet de bord",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f9fafb",
-  "theme_color": "#2563eb",
+  "theme_color": "#0369a1",
   "orientation": "portrait-primary",
   "icons": [
     {
