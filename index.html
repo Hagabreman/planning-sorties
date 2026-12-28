@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gestion des Sorties &amp; Moyens Communs</title>
-    <meta name="theme-color" content="#2563eb" />
+    <title>Planification des Sorties Voilier</title>
+    <meta name="theme-color" content="#0369a1" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Sorties" />
+    <meta name="apple-mobile-web-app-title" content="Sorties Voilier" />
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" type="image/png" href="./icon-512.png" />
     <link rel="apple-touch-icon" href="./icon-512.png" />
@@ -26,6 +26,7 @@
       h1 {
         font-size: 1.45rem;
         margin-bottom: 1rem;
+        color: #0c4a6e;
       }
       h2 {
         font-size: 1.2rem;
@@ -46,6 +47,7 @@
       }
       input[type="text"],
       input[type="password"],
+      input[type="number"],
       input[type="date"],
       input[type="time"],
       select {
@@ -111,7 +113,7 @@
         }
       }
 
-      /* Sélecteur déroulant personnalisé universel (iOS Safari, Android Chrome, Desktop) */
+      /* Sélecteur déroulant personnalisé universel */
       .custom-select {
         position: relative;
         margin-top: 0.25rem;
@@ -125,7 +127,7 @@
         color: #1f2937;
         border: 1px solid #9ca3af;
         border-radius: 4px;
-        font-size: 0.78rem;
+        font-size: 0.82rem;
         font-weight: 500;
         line-height: 1.35;
         cursor: pointer;
@@ -163,7 +165,7 @@
       }
       .custom-select-option {
         padding: 0.5rem 0.6rem;
-        font-size: 0.78rem;
+        font-size: 0.82rem;
         line-height: 1.35;
         color: #111827;
         border-bottom: 1px solid #f3f4f6;
@@ -176,34 +178,14 @@
       }
       .custom-select-option:hover,
       .custom-select-option:active {
-        background: #eff6ff;
-        color: #1d4ed8;
+        background: #e0f2fe;
+        color: #0369a1;
       }
       .custom-select-option.selected {
-        background: #dbeafe;
+        background: #bae6fd;
         font-weight: 600;
       }
 
-      .checkbox-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-        margin-top: 0.4rem;
-        padding: 0.5rem;
-        background: white;
-        border: 1px solid #d1d5db;
-        border-radius: 4px;
-        font-size: 0.86rem;
-      }
-      .checkbox-item {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        font-weight: 500;
-        margin: 0;
-        cursor: pointer;
-        touch-action: manipulation;
-      }
       .info-box {
         margin-top: 0.4rem;
         padding: 0.5rem 0.65rem;
@@ -216,8 +198,8 @@
       .preview-box {
         margin-top: 0.75rem;
         padding: 0.55rem;
-        background: #eff6ff;
-        border-left: 4px solid #2563eb;
+        background: #e0f2fe;
+        border-left: 4px solid #0369a1;
         font-family: monospace;
         font-size: 0.8rem;
         word-break: break-word;
@@ -243,13 +225,13 @@
         cursor: not-allowed;
       }
       .btn-primary {
-        background: #2563eb;
+        background: #0369a1;
       }
       .btn-add {
         background: #16a34a;
       }
       .btn-edit {
-        background: #2563eb;
+        background: #0369a1;
       }
       .btn-del {
         background: #dc2626;
@@ -260,7 +242,7 @@
       .btn-sm {
         padding: 0.35rem 0.7rem;
         font-size: 0.8rem;
-        margin-top: 0.35rem;
+        margin-top: 0.5rem;
       }
       .panel {
         display: none;
@@ -285,8 +267,22 @@
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 600;
-        background: #dbeafe;
-        color: #1e40af;
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+      .badge-places {
+        display: inline-block;
+        margin-left: 0.4rem;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #e5e7eb;
+        color: #1f2937;
+      }
+      .badge-places.full {
+        background: #fee2e2;
+        color: #991b1b;
       }
       #status {
         margin-top: 0.75rem;
@@ -294,54 +290,74 @@
         font-weight: 600;
       }
 
-      /* Liste compacte des sorties programmées */
+      /* Liste des sorties voilier */
       .sorties-list {
         list-style: none;
         padding: 0;
         margin: 0.75rem 0 0;
       }
       .sortie-item {
-        padding: 0.65rem 0.75rem;
+        padding: 0.75rem 0.85rem;
         border: 1px solid #d1d5db;
+        border-left: 4px solid #0369a1;
         border-radius: 6px;
         background: #ffffff;
-        margin-bottom: 0.55rem;
+        margin-bottom: 0.65rem;
       }
       .sortie-line1 {
-        font-weight: 600;
-        font-size: 0.86rem;
+        font-weight: 700;
+        font-size: 0.9rem;
         color: #111827;
         word-break: break-word;
+      }
+      .sortie-item.org-lieu .sortie-line1 {
+        color: #0369a1;
       }
       .sortie-line2 {
         padding-left: 1.1rem;
         margin-top: 0.2rem;
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         color: #374151;
         word-break: break-word;
       }
-
-      /* Couleur bleue pour les sorties rattachées aux lieux de l'organisateur connecté */
-      .sortie-item.org-lieu .sortie-line1,
-      .sortie-item.org-lieu .sortie-line2 {
-        color: #1d4ed8;
+      .reservations-block {
+        padding-left: 1.1rem;
+        margin-top: 0.35rem;
+        font-size: 0.83rem;
+        color: #1f2937;
       }
-
-      .sortie-item.expandable {
-        cursor: pointer;
-        touch-action: manipulation;
-      }
-      .sortie-item.expandable .sortie-line2::after {
-        content: " ▾";
-        font-size: 0.75rem;
-        color: #2563eb;
+      .reservations-title {
         font-weight: 600;
+        color: #374151;
       }
-      .sortie-item.expandable.expanded .sortie-line2::after {
-        content: " ▴";
+      .reservations-list {
+        list-style: none;
+        padding-left: 1rem;
+        margin: 0.15rem 0 0;
+      }
+      .reservations-list li {
+        margin-top: 0.15rem;
+        word-break: break-word;
+      }
+      .reservation-empty {
+        padding-left: 1rem;
+        color: #6b7280;
+        font-style: italic;
+        font-size: 0.81rem;
+      }
+      .reservation-form-inline {
+        margin-top: 0.6rem;
+        padding: 0.65rem;
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        border-radius: 6px;
+        display: none;
+      }
+      .reservation-form-inline.open {
+        display: block;
       }
 
-      /* Barre d'en-tête pour les sections avec bouton d'action */
+      /* Sections Informations techniques & Carnet de bord */
       .infos-tech-header-bar {
         display: flex;
         align-items: center;
@@ -354,8 +370,6 @@
       .infos-tech-header-bar h2 {
         margin: 0;
       }
-
-      /* Section Informations techniques des moyens communs */
       .infos-tech-list {
         list-style: none;
         padding: 0;
@@ -364,7 +378,7 @@
       .info-tech-item {
         padding: 0.7rem 0.85rem;
         border: 1px solid #d1d5db;
-        border-left: 4px solid #2563eb;
+        border-left: 4px solid #0369a1;
         border-radius: 6px;
         background: #ffffff;
         margin-bottom: 0.6rem;
@@ -391,8 +405,6 @@
         white-space: pre-line;
         word-break: break-word;
       }
-
-      /* Section Dernière sortie du carnet de bord */
       .carnets-list {
         list-style: none;
         padding: 0;
@@ -453,15 +465,13 @@
         word-break: break-word;
       }
 
-    /* Masqué automatiquement lorsqu'un seul moyen commun est configuré */
-    .single-moyen-hidden {
-      display: none !important;
-    }
-
+      .single-moyen-hidden {
+        display: none !important;
+      }
     </style>
   </head>
   <body>
-    <h1>Planification des Sorties &amp; Moyens Communs</h1>
+    <h1>Planification des Sorties Voilier</h1>
 
     <!-- Carte Identification -->
     <div class="card" id="loginCard">
@@ -521,7 +531,7 @@
         <div id="orgControls" style="display: none">
           <div class="toolbar">
             <button type="button" class="btn-add" data-target="panelAdd">
-              + Programmer
+              + Programmer une sortie
             </button>
             <button type="button" class="btn-edit" data-target="panelEdit">
               ✎ Modifier
@@ -531,9 +541,9 @@
             </button>
           </div>
 
-          <!-- Menu Ajouter (date antérieure à aujourd'hui bloquée) -->
+          <!-- Menu Ajouter -->
           <div id="panelAdd" class="panel">
-            <strong>Nouvelle sortie</strong>
+            <strong>Nouvelle sortie voilier</strong>
             <form id="addForm">
               <div class="row-3">
                 <div>
@@ -550,15 +560,16 @@
                 </div>
               </div>
 
-              <label>Lieu de la sortie (vos lieux autorisés)</label>
+              <label>Lieu / Port de départ</label>
               <input type="hidden" id="addLieu" />
               <div id="addLieuPicker" class="custom-select"></div>
 
-              <label>Moyens communs utilisés</label>
-              <div id="addMoyensGroup" class="checkbox-group"></div>
+              <label>Skipper (facultatif)</label>
+              <input type="hidden" id="addSkipper" />
+              <div id="addSkipperPicker" class="custom-select"></div>
 
               <div class="preview-box" id="addPreview">
-                Aperçu nom de sortie : (complétez les champs)
+                Aperçu : (complétez les champs)
               </div>
 
               <label for="addComment">Commentaire (optionnel)</label>
@@ -570,12 +581,12 @@
               />
 
               <button type="submit" class="btn-add" style="margin-top: 1rem">
-                Valider et réserver les moyens
+                Valider la sortie
               </button>
             </form>
           </div>
 
-          <!-- Menu Modifier (date du jour verrouillée en lecture seule) -->
+          <!-- Menu Modifier -->
           <div id="panelEdit" class="panel">
             <strong>Modifier une de vos sorties</strong>
             <label>Choisir la sortie à modifier</label>
@@ -599,23 +610,22 @@
                 </div>
               </div>
 
-              <label>Lieu de la sortie</label>
+              <label>Lieu / Port de départ</label>
               <input type="hidden" id="editLieu" />
               <div id="editLieuPicker" class="custom-select"></div>
 
-              <label>Moyens communs utilisés</label>
-              <div id="editMoyensGroup" class="checkbox-group"></div>
+              <label>Skipper (facultatif)</label>
+              <input type="hidden" id="editSkipper" />
+              <div id="editSkipperPicker" class="custom-select"></div>
 
-              <div class="preview-box" id="editPreview">
-                Aperçu nom de sortie
-              </div>
+              <div class="preview-box" id="editPreview">Aperçu</div>
 
               <label for="editComment">Commentaire</label>
               <input type="text" id="editComment" maxlength="500" />
 
-              <label>Participants déjà inscrits</label>
+              <label>Réservations actuelles</label>
               <div id="editParticipantsDisplay" class="info-box">
-                Aucun inscrit
+                Aucune réservation
               </div>
 
               <button type="submit" class="btn-edit" style="margin-top: 1rem">
@@ -624,7 +634,7 @@
             </form>
           </div>
 
-          <!-- Menu Supprimer (liste des participants déjà inscrits au-dessus du bouton de confirmation) -->
+          <!-- Menu Supprimer -->
           <div id="panelDelete" class="panel">
             <strong>Supprimer une de vos sorties</strong>
             <form id="deleteForm">
@@ -633,7 +643,7 @@
               <div id="deleteSelectPicker" class="custom-select"></div>
 
               <div id="deleteParticipantsBox" style="display: none">
-                <label>Participants déjà inscrits</label>
+                <label>Réservations enregistrées</label>
                 <div id="deleteParticipantsDisplay" class="info-box"></div>
               </div>
 
@@ -650,21 +660,21 @@
       <ul id="sortiesList" class="sorties-list"></ul>
 
       <div class="infos-tech-header-bar">
-        <h2>Informations techniques des moyens communs :</h2>
+        <h2>Informations techniques du voilier :</h2>
         <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
           <button type="button" id="toggleInfoTechBtn" class="btn-edit btn-sm" style="display:none; margin-top:0;">
             ✎ Mettre à jour
           </button>
           <button type="button" id="toggleInfoTechHistoryBtn" class="btn-primary btn-sm" style="display:none; margin-top:0;">
-            🕒 Affichage de l'historique
+            🕒 Historique
           </button>
         </div>
       </div>
 
-      <!-- Panneau d'historique des informations techniques (réservé aux profils isParticipant = true) -->
+      <!-- Historique infos techniques -->
       <div id="panelInfoTechHistory" class="panel card" style="margin-top:0.25rem;">
         <strong>Historique des informations techniques</strong>
-        <label>Choisir le moyen commun</label>
+        <label>Moyen commun</label>
         <input type="hidden" id="infoTechHistoryMoyen" />
         <div id="infoTechHistoryMoyenPicker" class="custom-select"></div>
 
@@ -675,21 +685,20 @@
         <ul id="infoTechHistoryList" class="infos-tech-list" style="margin-top:0.85rem;"></ul>
       </div>
 
-
-      <!-- Formulaire de mise à jour réservé aux profils isParticipant = true -->
+      <!-- Mise à jour infos techniques -->
       <div id="panelInfoTech" class="panel card" style="margin-top:0.25rem;">
         <strong>Mettre à jour les informations techniques</strong>
         <form id="infoTechForm">
-          <label>Choisir le moyen commun</label>
+          <label>Moyen commun</label>
           <input type="hidden" id="infoTechMoyen" />
           <div id="infoTechMoyenPicker" class="custom-select"></div>
 
-          <label for="infoTechText">Informations techniques (corrigez ou complétez le texte)</label>
+          <label for="infoTechText">Informations techniques (état, révisions, points de vigilance)</label>
           <textarea
             id="infoTechText"
             maxlength="1000"
             required
-            placeholder="Saisissez l'état technique actuel du moyen..."
+            placeholder="Saisissez l'état technique actuel du voilier..."
           ></textarea>
 
           <div class="toolbar" style="margin-top:0.75rem;">
@@ -701,7 +710,7 @@
 
       <ul id="infosTechList" class="infos-tech-list"></ul>
 
-      <!-- Section Carnet de bord : visualisation complète (réservée aux profils isParticipant = true) -->
+      <!-- Visualisation complète du carnet de bord -->
       <div id="carnetFullSection" style="display:none; margin-top:1.25rem;">
         <h2>Carnet de bord</h2>
         <button type="button" id="toggleCarnetFullBtn" class="btn-primary btn-sm" style="margin-top:0;">
@@ -710,7 +719,7 @@
 
         <div id="panelCarnetFull" class="panel card" style="margin-top:0.5rem;">
           <strong>Visualisation complète du carnet de bord</strong>
-          <label>Choisir le moyen commun</label>
+          <label>Moyen commun</label>
           <input type="hidden" id="carnetFullMoyen" />
           <div id="carnetFullMoyenPicker" class="custom-select"></div>
 
@@ -726,18 +735,18 @@
         <h2>Dernière sortie du carnet de bord :</h2>
         <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
           <button type="button" id="toggleCarnetAddBtn" class="btn-add btn-sm" style="display:none; margin-top:0;">
-            + Ajouter une sortie au carnet
+            + Ajouter une sortie
           </button>
           <button type="button" id="toggleCarnetEditBtn" class="btn-edit btn-sm" style="display:none; margin-top:0;">
             ✎ Renseigner la sortie
           </button>
           <button type="button" id="toggleCarnetDelBtn" class="btn-del btn-sm" style="display:none; margin-top:0;">
-            🗑 Supprimer une sortie au carnet
+            🗑 Supprimer
           </button>
         </div>
       </div>
 
-      <!-- Formulaire d'ajout au carnet de bord (Méthode 1, réservé aux profils isParticipant = true) -->
+      <!-- Ajouter une sortie au carnet -->
       <div id="panelCarnetAdd" class="panel card" style="margin-top:0.25rem;">
         <strong>Ajouter une sortie au carnet de bord</strong>
         <form id="carnetAddForm">
@@ -749,11 +758,10 @@
           <input type="hidden" id="carnetAddSortie" />
           <div id="carnetAddSortiePicker" class="custom-select"></div>
 
-          <!-- Champs affichés uniquement si l'option "autre" est choisie -->
           <div id="carnetAutreFields" style="display:none; margin-top:0.75rem; padding-top:0.75rem; border-top:1px dashed #9ca3af;">
             <div class="row-3">
               <div>
-                <label for="carnetAutreDate">Date du jour (max : aujourd'hui)</label>
+                <label for="carnetAutreDate">Date (max : aujourd'hui)</label>
                 <input type="date" id="carnetAutreDate" />
               </div>
               <div>
@@ -766,14 +774,14 @@
               </div>
             </div>
 
-            <label for="carnetAutreLieu">Lieu</label>
-            <input type="text" id="carnetAutreLieu" placeholder="Ex. : kerampir" />
+            <label for="carnetAutreLieu">Lieu / Port</label>
+            <input type="text" id="carnetAutreLieu" placeholder="Ex. : LePort" />
 
             <label for="carnetAutreComment">Commentaire (optionnel)</label>
-            <input type="text" id="carnetAutreComment" maxlength="500" placeholder="Précisions sur la sortie..." />
+            <input type="text" id="carnetAutreComment" maxlength="500" />
 
             <label for="carnetAutreParticipants">Participants (séparés par des virgules)</label>
-            <input type="text" id="carnetAutreParticipants" placeholder="Ex. : Bob, Yves" />
+            <input type="text" id="carnetAutreParticipants" placeholder="Ex. : Jacques, Marie" />
           </div>
 
           <div class="toolbar" style="margin-top:0.85rem;">
@@ -783,7 +791,7 @@
         </form>
       </div>
 
-      <!-- Formulaire de renseignement du retour de sortie (Méthode 2, réservé aux profils isParticipant = true) -->
+      <!-- Renseigner une sortie du carnet -->
       <div id="panelCarnetEdit" class="panel card" style="margin-top:0.25rem;">
         <strong>Renseigner une sortie du carnet de bord</strong>
         <form id="carnetEditForm">
@@ -791,29 +799,29 @@
           <input type="hidden" id="carnetEditMoyen" />
           <div id="carnetEditMoyenPicker" class="custom-select"></div>
 
-          <label>Sortie à renseigner (sorties du jour + dernière du moyen)</label>
+          <label>Sortie à renseigner</label>
           <input type="hidden" id="carnetEditSortie" />
           <div id="carnetEditSortiePicker" class="custom-select"></div>
 
           <div id="carnetEditFields" style="display:none; margin-top:0.75rem; padding-top:0.75rem; border-top:1px dashed #9ca3af;">
             <div class="row-2">
               <div>
-                <label for="carnetKmDepart">Kilométrage au départ</label>
-                <input type="text" id="carnetKmDepart" inputmode="decimal" placeholder="Ex. : 1245" />
+                <label for="carnetKmDepart">Compteur départ (heures/milles)</label>
+                <input type="text" id="carnetKmDepart" inputmode="decimal" placeholder="Ex. : 124.5" />
               </div>
               <div>
-                <label for="carnetKmArrivee">Kilométrage à l'arrivée</label>
-                <input type="text" id="carnetKmArrivee" inputmode="decimal" placeholder="Ex. : 1268" />
+                <label for="carnetKmArrivee">Compteur arrivée (heures/milles)</label>
+                <input type="text" id="carnetKmArrivee" inputmode="decimal" placeholder="Ex. : 126.2" />
               </div>
             </div>
 
-            <label for="carnetNomPilote">Nom du pilote</label>
-            <input type="text" id="carnetNomPilote" placeholder="Ex. : Yves" />
+            <label for="carnetNomPilote">Nom du skipper</label>
+            <input type="text" id="carnetNomPilote" placeholder="Ex. : Michel" />
 
-            <label for="carnetCommentGeneral">Commentaire général sur la sortie</label>
-            <textarea id="carnetCommentGeneral" maxlength="1000" placeholder="Déroulement, météo, ressenti..."></textarea>
+            <label for="carnetCommentGeneral">Commentaire général / Météo</label>
+            <textarea id="carnetCommentGeneral" maxlength="1000" placeholder="Vent, mer, déroulement..."></textarea>
 
-            <label for="carnetCommentTechnique">Événements techniques (départ ou pendant la sortie)</label>
+            <label for="carnetCommentTechnique">Événements techniques</label>
             <textarea id="carnetCommentTechnique" maxlength="1000" placeholder="RAS ou anomalie constatée..."></textarea>
 
             <div class="toolbar" style="margin-top:0.85rem;">
@@ -823,12 +831,12 @@
           </div>
 
           <div id="carnetEditEmptyMsg" class="carnet-empty" style="display:none; margin-top:0.75rem;">
-            Aucune sortie trouvée dans le carnet pour ce moyen.
+            Aucune sortie trouvée dans le carnet.
           </div>
         </form>
       </div>
 
-      <!-- Formulaire de suppression d'une sortie du carnet de bord (réservé aux profils isParticipant = true) -->
+      <!-- Supprimer une sortie du carnet -->
       <div id="panelCarnetDel" class="panel card" style="margin-top:0.25rem;">
         <strong>Supprimer une sortie du carnet de bord</strong>
         <form id="carnetDelForm">
@@ -836,7 +844,7 @@
           <input type="hidden" id="carnetDelMoyen" />
           <div id="carnetDelMoyenPicker" class="custom-select"></div>
 
-          <label>Sortie à supprimer (sorties du jour + 2 dernières du moyen)</label>
+          <label>Sortie à supprimer</label>
           <input type="hidden" id="carnetDelSortie" />
           <div id="carnetDelSortiePicker" class="custom-select"></div>
 
@@ -846,7 +854,7 @@
           </div>
 
           <div id="carnetDelEmptyMsg" class="carnet-empty" style="display:none; margin-top:0.75rem;">
-            Aucune sortie supprimable trouvée dans le carnet pour ce moyen.
+            Aucune sortie supprimable trouvée.
           </div>
         </form>
       </div>
@@ -866,86 +874,62 @@
       const sortiesList = document.getElementById("sortiesList");
       const editForm = document.getElementById("editForm");
 
-      // Pré-remplissage automatique de l'identifiant depuis le paramètre ?id=... de l'URL
       (function prefillLoginFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const urlId = params.get("id");
         if (urlId) {
-          const loginIdInput = document.getElementById("loginId");
-          const loginPinInput = document.getElementById("loginPin");
-          loginIdInput.value = urlId.trim();
-          // Place le curseur directement sur le champ Code PIN
-          loginPinInput.focus();
+          document.getElementById("loginId").value = urlId.trim();
+          document.getElementById("loginPin").focus();
         }
       })();
 
       let sessionCreds = null;
       let currentUser = null;
       let availableMoyens = [];
+      let availableSkippers = [];
+      let capaciteMax = 0;
       let cachedRecords = [];
       let cachedInfosTechniques = [];
       let cachedDernieresSortiesCarnets = [];
       let cachedExistingCarnetKeys = [];
       let cachedTodayCarnetEntries = [];
       let cachedDeletableCarnetEntries = [];
-      let currentEditParticipantIds = [];
 
-        function isSingleMoyen() {
-          return availableMoyens.length === 1;
-        }
+      function isSingleMoyen() {
+        return availableMoyens.length === 1;
+      }
 
-        /**
-         * Masque (ou réaffiche) les éléments de sélection d'un moyen commun
-         * et garantit que le champ caché contient l'abréviation du moyen unique.
-         */
-        function applySingleMoyenVisibility() {
-          const hide = isSingleMoyen();
-          const singleAbbrev = hide ? availableMoyens[0].abreviation : "";
+      function getPrimaryMoyenAbbrev() {
+        return availableMoyens.length ? availableMoyens[0].abreviation : "";
+      }
 
-          // 1. Groupes de cases à cocher (Ajouter / Modifier une sortie)
-          ["addMoyensGroup", "editMoyensGroup"].forEach((groupId) => {
-            const group = document.getElementById(groupId);
-            if (!group) return;
-            group.classList.toggle("single-moyen-hidden", hide);
-            // Masque également le <label> "Moyens communs utilisés" juste avant
-            const label = group.previousElementSibling;
-            if (label && label.tagName === "LABEL") {
-              label.classList.toggle("single-moyen-hidden", hide);
+      function applySingleMoyenVisibility() {
+        const hide = isSingleMoyen();
+        const singleAbbrev = hide ? getPrimaryMoyenAbbrev() : "";
+
+        const pickers = [
+          { hiddenId: "infoTechMoyen", pickerId: "infoTechMoyenPicker" },
+          { hiddenId: "infoTechHistoryMoyen", pickerId: "infoTechHistoryMoyenPicker" },
+          { hiddenId: "carnetAddMoyen", pickerId: "carnetAddMoyenPicker" },
+          { hiddenId: "carnetEditMoyen", pickerId: "carnetEditMoyenPicker" },
+          { hiddenId: "carnetDelMoyen", pickerId: "carnetDelMoyenPicker" },
+          { hiddenId: "carnetFullMoyen", pickerId: "carnetFullMoyenPicker" },
+        ];
+
+        pickers.forEach(({ hiddenId, pickerId }) => {
+          const hidden = document.getElementById(hiddenId);
+          const picker = document.getElementById(pickerId);
+          if (hidden && hide) hidden.value = singleAbbrev;
+          if (picker) {
+            picker.classList.toggle("single-moyen-hidden", hide);
+            const prevEl = hidden ? hidden.previousElementSibling : picker.previousElementSibling;
+            if (prevEl && prevEl.tagName === "LABEL") {
+              prevEl.classList.toggle("single-moyen-hidden", hide);
             }
-            if (hide) {
-              group.querySelectorAll("input[type='checkbox']").forEach((cb) => {
-                cb.checked = true;
-              });
-            }
-          });
+          }
+        });
+      }
 
-          // 2. Tous les sélecteurs déroulants de moyen commun
-          const pickers = [
-            { hiddenId: "infoTechMoyen", pickerId: "infoTechMoyenPicker" },
-            { hiddenId: "infoTechHistoryMoyen", pickerId: "infoTechHistoryMoyenPicker" },
-            { hiddenId: "carnetAddMoyen", pickerId: "carnetAddMoyenPicker" },
-            { hiddenId: "carnetEditMoyen", pickerId: "carnetEditMoyenPicker" },
-            { hiddenId: "carnetDelMoyen", pickerId: "carnetDelMoyenPicker" },
-            { hiddenId: "carnetFullMoyen", pickerId: "carnetFullMoyenPicker" },
-          ];
-
-          pickers.forEach(({ hiddenId, pickerId }) => {
-            const hidden = document.getElementById(hiddenId);
-            const picker = document.getElementById(pickerId);
-            if (hidden && hide) hidden.value = singleAbbrev;
-            if (picker) {
-              picker.classList.toggle("single-moyen-hidden", hide);
-              // Masque le <label> qui précède l'input hidden (juste avant le picker)
-              const prevEl = hidden ? hidden.previousElementSibling : picker.previousElementSibling;
-              if (prevEl && prevEl.tagName === "LABEL") {
-                prevEl.classList.toggle("single-moyen-hidden", hide);
-              }
-            }
-          });
-        }
-
-
-      // Composant sélecteur déroulant personnalisé universel (iOS, Android, Desktop)
       function renderCustomSelect({
         containerId,
         hiddenInputId,
@@ -1031,32 +1015,22 @@
         return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
       }
 
-      function formatShortComment(comment) {
-        const clean = String(comment || "").trim();
-        if (!clean) return "";
-        if (clean.length <= 15) return clean;
-        return clean.slice(0, 12) + "...";
-      }
-
-      function formatParticipantsList(names) {
-        return names && names.length ? names.join(" / ") : "Aucun inscrit";
-      }
-
-      function formatNomSortiePreview(
-        dateStr,
-        startStr,
-        endStr,
-        lieu,
-        moyensArr,
-      ) {
-        if (!dateStr || !startStr || !endStr || !lieu || !moyensArr.length) {
-          return "Aperçu nom de sortie : (complétez date, heures, lieu et moyens)";
+      function formatNomSortiePreview(dateStr, startStr, endStr, lieu) {
+        if (!dateStr || !startStr || !endStr || !lieu) {
+          return "Aperçu : (complétez date, heures et lieu)";
         }
         const d = new Date(`${dateStr}T${startStr}:00`);
         const jours = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
         const pad = (n) => String(n).padStart(2, "0");
         const datePart = `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${String(d.getFullYear()).slice(-2)}`;
-        return `Aperçu : ${jours[d.getDay()]} ${datePart} / ${startStr} - ${endStr} / ${lieu} ${moyensArr.join("&")}`;
+        return `Aperçu : ${jours[d.getDay()]} ${datePart} / ${startStr} - ${endStr} / ${lieu}`;
+      }
+
+      function formatReservationsSummary(reservations) {
+        if (!reservations || !reservations.length) return "Aucune réservation";
+        return reservations
+          .map((r) => `${r.nom} (${r.places}pl)${r.descriptif ? " " + r.descriptif : ""}`)
+          .join(" / ");
       }
 
       async function callApi(payload) {
@@ -1085,142 +1059,91 @@
         }
       }
 
-      document
-        .getElementById("loginForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          sessionCreds = {
-            identifiant: document.getElementById("loginId").value.trim(),
-            pin: document.getElementById("loginPin").value.trim(),
-          };
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        sessionCreds = {
+          identifiant: document.getElementById("loginId").value.trim(),
+          pin: document.getElementById("loginPin").value.trim(),
+        };
 
-          try {
-            const data = await callApi({ action: "list" });
-            currentUser = data.user;
-            availableMoyens = data.moyens || [];
-            cachedRecords = data.records || [];
-            cachedInfosTechniques = data.infosTechniques || [];
-            cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
-            cachedExistingCarnetKeys = data.existingCarnetKeys || [];
-            cachedTodayCarnetEntries = data.todayCarnetEntries || [];
-            cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
+        try {
+          const data = await callApi({ action: "list" });
+          currentUser = data.user;
+          availableMoyens = data.moyens || [];
+          availableSkippers = data.availableSkippers || [];
+          capaciteMax = data.capaciteMax || (availableMoyens[0]?.capaciteMax || 0);
+          cachedRecords = data.records || [];
+          cachedInfosTechniques = data.infosTechniques || [];
+          cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
+          cachedExistingCarnetKeys = data.existingCarnetKeys || [];
+          cachedTodayCarnetEntries = data.todayCarnetEntries || [];
+          cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
 
-            const isOrg = Boolean(
-              currentUser.isOrganisateur ||
-                String(currentUser.statut || "").includes("organisateur"),
-            );
-            const isPart = Boolean(
-              currentUser.isParticipant ||
-                String(currentUser.statut || "").includes("participant"),
-            );
+          const isOrg = Boolean(currentUser.isOrganisateur);
+          const isPart = Boolean(currentUser.isParticipant);
+          const isSkip = Boolean(currentUser.isSkipper);
 
-            const roleLabels = [];
-            if (isOrg) roleLabels.push("Organisateur");
-            if (isPart) roleLabels.push("Participant");
+          const roleLabels = [];
+          if (isOrg) roleLabels.push("Organisateur");
+          if (isPart) roleLabels.push("Participant");
+          if (isSkip) roleLabels.push("Skipper");
 
-            const sigleTxt = currentUser.sigle ? ` [${currentUser.sigle}]` : "";
-            document.getElementById("userName").textContent =
-              `${currentUser.nom}${sigleTxt}`;
-            document.getElementById("userRole").textContent =
-              roleLabels.join(" & ") || "Membre";
-            document.getElementById("userLieuxInfo").textContent = isOrg
-              ? `Lieux autorisés : ${currentUser.lieux.join(", ")}`
-              : "";
+          const sigleTxt = currentUser.sigle ? ` [${currentUser.sigle}]` : "";
+          document.getElementById("userName").textContent = `${currentUser.nom}${sigleTxt}`;
+          document.getElementById("userRole").textContent = roleLabels.join(" & ") || "Membre";
+          document.getElementById("userLieuxInfo").textContent = isOrg
+            ? `Lieux autorisés : ${currentUser.lieux.join(", ")}`
+            : "";
 
-            orgControls.style.display = isOrg ? "block" : "none";
+          orgControls.style.display = isOrg ? "block" : "none";
 
-            const toggleInfoTechBtn =
-              document.getElementById("toggleInfoTechBtn");
-            const panelInfoTech = document.getElementById("panelInfoTech");
-            toggleInfoTechBtn.style.display = isPart ? "inline-block" : "none";
-            panelInfoTech.classList.remove("active");
+          document.getElementById("toggleInfoTechBtn").style.display = isPart ? "inline-block" : "none";
+          document.getElementById("panelInfoTech").classList.remove("active");
+          document.getElementById("toggleInfoTechHistoryBtn").style.display = isPart ? "inline-block" : "none";
+          document.getElementById("panelInfoTechHistory").classList.remove("active");
 
-            const toggleInfoTechHistoryBtn =
-              document.getElementById("toggleInfoTechHistoryBtn");
-            const panelInfoTechHistory =
-              document.getElementById("panelInfoTechHistory");
-            toggleInfoTechHistoryBtn.style.display = isPart
-              ? "inline-block"
-              : "none";
-            panelInfoTechHistory.classList.remove("active");
+          document.getElementById("toggleCarnetAddBtn").style.display = isPart ? "inline-block" : "none";
+          document.getElementById("panelCarnetAdd").classList.remove("active");
+          document.getElementById("toggleCarnetEditBtn").style.display = isPart ? "inline-block" : "none";
+          document.getElementById("panelCarnetEdit").classList.remove("active");
+          document.getElementById("toggleCarnetDelBtn").style.display = isPart ? "inline-block" : "none";
+          document.getElementById("panelCarnetDel").classList.remove("active");
 
+          document.getElementById("carnetFullSection").style.display = isPart ? "block" : "none";
+          document.getElementById("panelCarnetFull").classList.remove("active");
 
-            const toggleCarnetAddBtn =
-              document.getElementById("toggleCarnetAddBtn");
-            const panelCarnetAdd = document.getElementById("panelCarnetAdd");
-            toggleCarnetAddBtn.style.display = isPart ? "inline-block" : "none";
-            panelCarnetAdd.classList.remove("active");
+          if (isOrg) initOrganizerForms();
 
-            const toggleCarnetEditBtn =
-              document.getElementById("toggleCarnetEditBtn");
-            const panelCarnetEdit = document.getElementById("panelCarnetEdit");
-            toggleCarnetEditBtn.style.display = isPart
-              ? "inline-block"
-              : "none";
-            panelCarnetEdit.classList.remove("active");
-
-            const toggleCarnetDelBtn =
-              document.getElementById("toggleCarnetDelBtn");
-            const panelCarnetDel = document.getElementById("panelCarnetDel");
-            toggleCarnetDelBtn.style.display = isPart ? "inline-block" : "none";
-            panelCarnetDel.classList.remove("active");
-
-            const carnetFullSection =
-              document.getElementById("carnetFullSection");
-            const panelCarnetFull = document.getElementById("panelCarnetFull");
-            carnetFullSection.style.display = isPart ? "block" : "none";
-            panelCarnetFull.classList.remove("active");
-
-            if (isOrg) {
-              initOrganizerForms();
-            }
-
-            loginCard.style.display = "none";
-            appArea.style.display = "block";
-            renderApp();
-          } catch {
-            sessionCreds = null;
-          }
-        });
+          loginCard.style.display = "none";
+          appArea.style.display = "block";
+          renderApp();
+        } catch {
+          sessionCreds = null;
+        }
+      });
 
       document.getElementById("logoutBtn").addEventListener("click", () => {
         sessionCreds = null;
         currentUser = null;
         cachedRecords = [];
-        cachedInfosTechniques = [];
-        cachedDernieresSortiesCarnets = [];
-        cachedExistingCarnetKeys = [];
-        cachedTodayCarnetEntries = [];
-        cachedDeletableCarnetEntries = [];
-        currentEditParticipantIds = [];
-        document.getElementById("toggleInfoTechBtn").style.display = "none";
-        document.getElementById("panelInfoTech").classList.remove("active");
-        document.getElementById("toggleCarnetAddBtn").style.display = "none";
-        document.getElementById("panelCarnetAdd").classList.remove("active");
-        document.getElementById("toggleCarnetEditBtn").style.display = "none";
-        document.getElementById("panelCarnetEdit").classList.remove("active");
-        document.getElementById("toggleCarnetDelBtn").style.display = "none";
-        document.getElementById("panelCarnetDel").classList.remove("active");
-        document.getElementById("carnetFullSection").style.display = "none";
-        document.getElementById("panelCarnetFull").classList.remove("active");
-        document.getElementById("carnetFullList").textContent = "";
         document.getElementById("loginForm").reset();
-        document.getElementById("toggleInfoTechHistoryBtn").style.display = "none";
-        document.getElementById("panelInfoTechHistory").classList.remove("active");
-        document.getElementById("infoTechHistoryList").textContent = "";
         appArea.style.display = "none";
         loginCard.style.display = "block";
         statusDiv.textContent = "Déconnecté.";
       });
 
-      function initOrganizerForms() {
-        const addDateInput = document.getElementById("addDate");
-        addDateInput.min = getTodayLocalStr();
+      function buildSkipperOptions() {
+        const opts = [{ value: "", label: "-- Aucun skipper désigné --" }];
+        availableSkippers.forEach((s) => {
+          opts.push({ value: s.nom || s.label, label: s.label });
+        });
+        return opts;
+      }
 
-        const lieuxOptions = currentUser.lieux.map((l) => ({
-          value: l,
-          label: l,
-        }));
+      function initOrganizerForms() {
+        document.getElementById("addDate").min = getTodayLocalStr();
+
+        const lieuxOptions = currentUser.lieux.map((l) => ({ value: l, label: l }));
         const defaultLieu = lieuxOptions.length ? lieuxOptions[0].value : "";
 
         renderCustomSelect({
@@ -1241,959 +1164,55 @@
           onChange: updatePreviews,
         });
 
-        ["addMoyensGroup", "editMoyensGroup"].forEach((groupId) => {
-          const container = document.getElementById(groupId);
-          container.textContent = "";
-          availableMoyens.forEach((m) => {
-            const lbl = document.createElement("label");
-            lbl.className = "checkbox-item";
-            const cb = document.createElement("input");
-            cb.type = "checkbox";
-            cb.value = m.abreviation;
-            cb.addEventListener("change", updatePreviews);
-            lbl.appendChild(cb);
-            lbl.appendChild(
-              document.createTextNode(`${m.moyenName} (${m.abreviation})`),
-            );
-            container.appendChild(lbl);
-          });
+        const skipperOptions = buildSkipperOptions();
+        renderCustomSelect({
+          containerId: "addSkipperPicker",
+          hiddenInputId: "addSkipper",
+          options: skipperOptions,
+          placeholder: "-- Aucun skipper désigné --",
+          selectedValue: "",
         });
 
-        ["addDate", "addStart", "addEnd", "editStart", "editEnd"].forEach(
-          (id) => {
-            document
-              .getElementById(id)
-              .addEventListener("input", updatePreviews);
-          },
-        );
+        renderCustomSelect({
+          containerId: "editSkipperPicker",
+          hiddenInputId: "editSkipper",
+          options: skipperOptions,
+          placeholder: "-- Aucun skipper désigné --",
+          selectedValue: "",
+        });
+
+        ["addDate", "addStart", "addEnd", "editStart", "editEnd"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", updatePreviews);
+        });
+
         applySingleMoyenVisibility();
         updatePreviews();
       }
 
-      function getCheckedValues(groupId) {
-          if (isSingleMoyen()) return [availableMoyens[0].abreviation];
-          return Array.from(
-            document.querySelectorAll(`#${groupId} input:checked`),
-          ).map((cb) => cb.value);
-        }
-
-
       function updatePreviews() {
         const editDateInput = document.getElementById("editDate");
-        const lockedEditDate =
-          editDateInput.dataset.lockedDate || editDateInput.value;
-        if (lockedEditDate && editDateInput.value !== lockedEditDate) {
-          editDateInput.value = lockedEditDate;
-        }
-
-        document.getElementById("addPreview").textContent =
-          formatNomSortiePreview(
-            document.getElementById("addDate").value,
-            document.getElementById("addStart").value,
-            document.getElementById("addEnd").value,
-            document.getElementById("addLieu").value,
-            getCheckedValues("addMoyensGroup"),
-          );
-        document.getElementById("editPreview").textContent =
-          formatNomSortiePreview(
-            lockedEditDate,
-            document.getElementById("editStart").value,
-            document.getElementById("editEnd").value,
-            document.getElementById("editLieu").value,
-            getCheckedValues("editMoyensGroup"),
-          );
+        const lockedEditDate = editDateInput.dataset.lockedDate || editDateInput.value;
+        document.getElementById("addPreview").textContent = formatNomSortiePreview(
+          document.getElementById("addDate").value,
+          document.getElementById("addStart").value,
+          document.getElementById("addEnd").value,
+          document.getElementById("addLieu").value
+        );
+        document.getElementById("editPreview").textContent = formatNomSortiePreview(
+          lockedEditDate,
+          document.getElementById("editStart").value,
+          document.getElementById("editEnd").value,
+          document.getElementById("editLieu").value
+        );
       }
 
       function renderApp() {
-          renderSortiesList(cachedRecords);
-          renderInfosTechniques(cachedInfosTechniques);
-          renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
-          if (currentUser?.isOrganisateur) {
-            populateOrganizerPickers(cachedRecords);
-          }
-          applySingleMoyenVisibility();
-        }
-
-
-      function formatFrDate(dateStr) {
-        if (!dateStr) return "";
-        const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-        return m ? `${m[3]}/${m[2]}/${m[1]}` : String(dateStr);
+        renderSortiesList(cachedRecords);
+        renderInfosTechniques(cachedInfosTechniques);
+        renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
+        if (currentUser?.isOrganisateur) populateOrganizerPickers(cachedRecords);
+        applySingleMoyenVisibility();
       }
-
-      function renderInfosTechniques(infosList) {
-        const container = document.getElementById("infosTechList");
-        container.textContent = "";
-
-        const items =
-          infosList && infosList.length
-            ? infosList
-            : availableMoyens.map((m) => ({
-                moyenName: m.moyenName,
-                abreviation: m.abreviation,
-                date: null,
-                texte: "",
-              }));
-
-        if (!items.length) {
-          const li = document.createElement("li");
-          li.className = "info-tech-item";
-          li.textContent = "Aucun moyen commun déclaré.";
-          container.appendChild(li);
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        items.forEach((item) => {
-          const li = document.createElement("li");
-          li.className = "info-tech-item";
-
-          const header = document.createElement("div");
-          header.className = "info-tech-header";
-
-          const titleSpan = document.createElement("span");
-          titleSpan.textContent = `${item.moyenName} (${item.abreviation})`;
-          header.appendChild(titleSpan);
-
-          const dateSpan = document.createElement("span");
-          dateSpan.className = "info-tech-date";
-          dateSpan.textContent = item.date
-            ? `Mise à jour le ${formatFrDate(item.date)}`
-            : "Aucune mise à jour";
-          header.appendChild(dateSpan);
-
-          const body = document.createElement("p");
-          body.className = "info-tech-body";
-          body.textContent =
-            item.texte || "Aucune information technique enregistrée.";
-
-          li.appendChild(header);
-          li.appendChild(body);
-          fragment.appendChild(li);
-        });
-
-        container.appendChild(fragment);
-      }
-
-      function populateInfoTechPicker(selectedAbbrev) {
-        const options = availableMoyens.map((m) => ({
-          value: m.abreviation,
-          label: `${m.moyenName} (${m.abreviation})`,
-        }));
-        const defaultVal =
-          selectedAbbrev || (options.length ? options[0].value : "");
-
-        renderCustomSelect({
-          containerId: "infoTechMoyenPicker",
-          hiddenInputId: "infoTechMoyen",
-          options: options,
-          placeholder: "-- Sélectionnez un moyen --",
-          selectedValue: defaultVal,
-          onChange: loadCurrentInfoTechText,
-        });
-
-        loadCurrentInfoTechText(defaultVal);
-      }
-
-      function loadCurrentInfoTechText(moyenAbbrev) {
-        const textarea = document.getElementById("infoTechText");
-        const found = cachedInfosTechniques.find(
-          (i) =>
-            String(i.abreviation || "").toLowerCase() ===
-            String(moyenAbbrev || "").toLowerCase(),
-        );
-        textarea.value = found && found.texte ? found.texte : "";
-      }
-
-      document
-        .getElementById("toggleInfoTechBtn")
-        .addEventListener("click", () => {
-          const panel = document.getElementById("panelInfoTech");
-          const willOpen = !panel.classList.contains("active");
-          if (willOpen) {
-            populateInfoTechPicker(
-              document.getElementById("infoTechMoyen").value,
-            );
-            panel.classList.add("active");
-          } else {
-            panel.classList.remove("active");
-          }
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("cancelInfoTechBtn")
-        .addEventListener("click", () => {
-          document.getElementById("panelInfoTech").classList.remove("active");
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("infoTechForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const moyenVal = document.getElementById("infoTechMoyen").value;
-          const texteVal = document.getElementById("infoTechText").value.trim();
-
-          if (!moyenVal) {
-            statusDiv.textContent = "Erreur : Sélectionnez un moyen commun.";
-            return;
-          }
-          if (!texteVal) {
-            statusDiv.textContent =
-              "Erreur : Saisissez un texte d’informations techniques.";
-            return;
-          }
-
-          const data = await callApi({
-            action: "update_info_tech",
-            moyen: moyenVal,
-            texte: texteVal,
-          });
-
-          cachedInfosTechniques = data.infosTechniques || [];
-          renderInfosTechniques(cachedInfosTechniques);
-          document.getElementById("panelInfoTech").classList.remove("active");
-          statusDiv.textContent = `Informations techniques mises à jour pour ${moyenVal}.`;
-        });
-
-      function populateInfoTechHistoryPicker(selectedAbbrev) {
-        const options = availableMoyens.map((m) => ({
-          value: m.abreviation,
-          label: `${m.moyenName} (${m.abreviation})`,
-        }));
-        const defaultVal =
-          selectedAbbrev || (options.length ? options[0].value : "");
-
-        renderCustomSelect({
-          containerId: "infoTechHistoryMoyenPicker",
-          hiddenInputId: "infoTechHistoryMoyen",
-          options: options,
-          placeholder: "-- Sélectionnez un moyen --",
-          selectedValue: defaultVal,
-          onChange: loadInfoTechHistoryForMoyen,
-        });
-
-        if (defaultVal) {
-          loadInfoTechHistoryForMoyen(defaultVal);
-        }
-      }
-
-      async function loadInfoTechHistoryForMoyen(moyenAbbrev) {
-        const listContainer = document.getElementById("infoTechHistoryList");
-        listContainer.textContent = "";
-
-        if (!moyenAbbrev) return;
-
-        const data = await callApi({
-          action: "get_info_tech_history",
-          moyen: moyenAbbrev,
-        });
-
-        const entries = data.entries || [];
-        if (!entries.length) {
-          const emptyLi = document.createElement("li");
-          emptyLi.className = "info-tech-item";
-          emptyLi.textContent =
-            "Aucun historique d'informations techniques pour ce moyen.";
-          listContainer.appendChild(emptyLi);
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        entries.forEach((entry) => {
-          const li = document.createElement("li");
-          li.className = "info-tech-item";
-
-          const header = document.createElement("div");
-          header.className = "info-tech-header";
-
-          const titleSpan = document.createElement("span");
-          titleSpan.textContent = entry.date
-            ? `Mise à jour du ${formatFrDate(entry.date)}`
-            : "Date non renseignée";
-          header.appendChild(titleSpan);
-
-          const body = document.createElement("p");
-          body.className = "info-tech-body";
-          body.textContent =
-            entry.texte || "Aucune information technique enregistrée.";
-
-          li.appendChild(header);
-          li.appendChild(body);
-          fragment.appendChild(li);
-        });
-        listContainer.appendChild(fragment);
-      }
-
-      document
-        .getElementById("toggleInfoTechHistoryBtn")
-        .addEventListener("click", () => {
-          const panel = document.getElementById("panelInfoTechHistory");
-          document.getElementById("panelInfoTech").classList.remove("active");
-
-          const willOpen = !panel.classList.contains("active");
-          if (willOpen) {
-            panel.classList.add("active");
-            populateInfoTechHistoryPicker(
-              document.getElementById("infoTechHistoryMoyen").value,
-            );
-          } else {
-            panel.classList.remove("active");
-          }
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("closeInfoTechHistoryBtn")
-        .addEventListener("click", () => {
-          document
-            .getElementById("panelInfoTechHistory")
-            .classList.remove("active");
-          statusDiv.textContent = "";
-        });
-
-
-
-      // Réutilise exactement la même structure visuelle pour la dernière sortie et la visualisation complète
-      function buildCarnetSortieDetails(containerLi, s) {
-        const line1 = document.createElement("div");
-        line1.className = "carnet-sortie-line1";
-        line1.textContent = `- ${s.nomSortie}`;
-        containerLi.appendChild(line1);
-
-        const line2 = document.createElement("div");
-        line2.className = "carnet-sortie-line2";
-        const inscritsTxt = formatParticipantsList(s.participantNames);
-        const commentSuffix = s.commentaire ? ` - ${s.commentaire}` : "";
-        line2.textContent = `> ${inscritsTxt}${commentSuffix}`;
-        containerLi.appendChild(line2);
-
-        const rensTitle = document.createElement("div");
-        rensTitle.className = "carnet-renseignements-title";
-        rensTitle.textContent = "Renseignements :";
-        containerLi.appendChild(rensTitle);
-
-        const ulDetails = document.createElement("ul");
-        ulDetails.className = "carnet-details";
-
-        const addInlineDetail = (text) => {
-          const dLi = document.createElement("li");
-          dLi.textContent = text;
-          ulDetails.appendChild(dLi);
-        };
-
-        const addBlockDetail = (label, value) => {
-          const dLi = document.createElement("li");
-          dLi.textContent = label;
-          const valDiv = document.createElement("div");
-          valDiv.className = "carnet-subvalue";
-          valDiv.textContent = value || "Non renseigné";
-          dLi.appendChild(valDiv);
-          ulDetails.appendChild(dLi);
-        };
-
-        addInlineDetail(
-          `- Kilométrage au départ : ${s.kmDepart ? s.kmDepart + " km" : "Non renseigné"}`,
-        );
-        addInlineDetail(
-          `- Kilométrage à l'arrivée : ${s.kmArrivee ? s.kmArrivee + " km" : "Non renseigné"}`,
-        );
-        addInlineDetail(`- Pilote : ${s.nomPilote || "Non renseigné"}`);
-        addBlockDetail(
-          "- Commentaire général sur la sortie :",
-          s.commentaireGeneral,
-        );
-        addBlockDetail(
-          "- Événements techniques au départ ou pendant la sortie :",
-          s.commentaireTechnique,
-        );
-
-        containerLi.appendChild(ulDetails);
-      }
-
-      function renderDernieresSortiesCarnets(carnetsList) {
-        const container = document.getElementById("carnetsLastList");
-        container.textContent = "";
-
-        const items =
-          carnetsList && carnetsList.length
-            ? carnetsList
-            : availableMoyens.map((m) => ({
-                moyenName: m.moyenName,
-                abreviation: m.abreviation,
-                sortie: null,
-              }));
-
-        if (!items.length) {
-          const li = document.createElement("li");
-          li.className = "carnet-item";
-          li.textContent = "Aucun moyen commun déclaré.";
-          container.appendChild(li);
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        items.forEach((item) => {
-          const li = document.createElement("li");
-          li.className = "carnet-item";
-
-          const title = document.createElement("div");
-          title.className = "carnet-moyen-title";
-          title.textContent = `${item.moyenName} :`;
-          li.appendChild(title);
-
-          const s = item.sortie;
-          if (!s) {
-            const emptyDiv = document.createElement("div");
-            emptyDiv.className = "carnet-empty";
-            emptyDiv.textContent = "Non renseignée";
-            li.appendChild(emptyDiv);
-            fragment.appendChild(li);
-            return;
-          }
-
-          buildCarnetSortieDetails(li, s);
-          fragment.appendChild(li);
-        });
-
-        container.appendChild(fragment);
-      }
-
-      function populateCarnetAddMoyenPicker(selectedAbbrev) {
-        const options = availableMoyens.map((m) => ({
-          value: m.abreviation,
-          label: `${m.moyenName} (${m.abreviation})`,
-        }));
-        const defaultMoyen =
-          selectedAbbrev || (options.length ? options[0].value : "");
-
-        renderCustomSelect({
-          containerId: "carnetAddMoyenPicker",
-          hiddenInputId: "carnetAddMoyen",
-          options: options,
-          placeholder: "-- Sélectionnez un moyen --",
-          selectedValue: defaultMoyen,
-          onChange: populateCarnetAddSortiePicker,
-        });
-
-        populateCarnetAddSortiePicker(defaultMoyen);
-      }
-
-      function populateCarnetAddSortiePicker(moyenAbbrev) {
-        const todayStr = getTodayLocalStr();
-        const abbrevLower = String(moyenAbbrev || "").toLowerCase();
-
-        // Filtre : date == aujourd'hui, moyen utilisé == moyen sélectionné, non encore dans Carnets de bord
-        const candidates = cachedRecords.filter((r) => {
-          const eventDate = splitIsoToLocal(r.debut).date;
-          if (eventDate !== todayStr) return false;
-          const usesMoyen = (r.moyensUtilises || []).some(
-            (m) => String(m).toLowerCase() === abbrevLower,
-          );
-          if (!usesMoyen) return false;
-          const key = `${String(r.id).toLowerCase()}::${abbrevLower}`;
-          return !cachedExistingCarnetKeys.includes(key);
-        });
-
-        const options = candidates.map((r) => ({
-          value: r.id,
-          label: r.nomSortie,
-        }));
-        options.push({ value: "autre", label: "Autre (saisie manuelle)" });
-
-        const defaultSortie = options[0].value;
-        renderCustomSelect({
-          containerId: "carnetAddSortiePicker",
-          hiddenInputId: "carnetAddSortie",
-          options: options,
-          placeholder: "-- Sélectionnez une sortie --",
-          selectedValue: defaultSortie,
-          onChange: toggleCarnetAutreFields,
-        });
-
-        toggleCarnetAutreFields(defaultSortie);
-      }
-
-      function toggleCarnetAutreFields(val) {
-        const box = document.getElementById("carnetAutreFields");
-        const isAutre = val === "autre";
-        box.style.display = isAutre ? "block" : "none";
-
-        const dateInput = document.getElementById("carnetAutreDate");
-        dateInput.required = isAutre;
-        document.getElementById("carnetAutreStart").required = isAutre;
-        document.getElementById("carnetAutreEnd").required = isAutre;
-        document.getElementById("carnetAutreLieu").required = isAutre;
-
-        const todayStr = getTodayLocalStr();
-        dateInput.max = todayStr;
-        if (isAutre && (!dateInput.value || dateInput.value > todayStr)) {
-          dateInput.value = todayStr;
-        }
-      }
-
-      document
-        .getElementById("toggleCarnetAddBtn")
-        .addEventListener("click", () => {
-          const panel = document.getElementById("panelCarnetAdd");
-          document.getElementById("panelCarnetEdit").classList.remove("active");
-          document.getElementById("panelCarnetDel").classList.remove("active");
-          document.getElementById("panelCarnetFull").classList.remove("active");
-          const willOpen = !panel.classList.contains("active");
-          if (willOpen) {
-            populateCarnetAddMoyenPicker(
-              document.getElementById("carnetAddMoyen").value,
-            );
-            panel.classList.add("active");
-          } else {
-            panel.classList.remove("active");
-          }
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("cancelCarnetAddBtn")
-        .addEventListener("click", () => {
-          document.getElementById("panelCarnetAdd").classList.remove("active");
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("carnetAddForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const moyen = document.getElementById("carnetAddMoyen").value;
-          const sortieVal = document.getElementById("carnetAddSortie").value;
-
-          if (!moyen || !sortieVal) {
-            statusDiv.textContent =
-              "Erreur : Sélectionnez un moyen et une sortie.";
-            return;
-          }
-
-          let payload;
-          if (sortieVal === "autre") {
-            const dateStr = document.getElementById("carnetAutreDate").value;
-            const startStr = document.getElementById("carnetAutreStart").value;
-            const endStr = document.getElementById("carnetAutreEnd").value;
-            const lieu = document
-              .getElementById("carnetAutreLieu")
-              .value.trim();
-
-            if (!dateStr || !startStr || !endStr || !lieu) {
-              statusDiv.textContent =
-                "Erreur : Complétez la date, les heures et le lieu.";
-              return;
-            }
-            const todayStr = getTodayLocalStr();
-            if (dateStr > todayStr) {
-              statusDiv.textContent =
-                "Erreur : La date de la sortie ne peut pas être postérieure à aujourd’hui.";
-              return;
-            }
-            if (endStr <= startStr) {
-              statusDiv.textContent =
-                "Erreur : L’heure de fin doit être postérieure à l’heure de début.";
-              return;
-            }
-
-            payload = {
-              action: "add_carnet_entry",
-              mode: "autre",
-              moyen,
-              date: dateStr,
-              startTime: startStr,
-              endTime: endStr,
-              lieu,
-              commentaire: document
-                .getElementById("carnetAutreComment")
-                .value.trim(),
-              participants: document
-                .getElementById("carnetAutreParticipants")
-                .value.trim(),
-            };
-          } else {
-            payload = {
-              action: "add_carnet_entry",
-              mode: "event",
-              moyen,
-              eventId: sortieVal,
-            };
-          }
-
-          const data = await callApi(payload);
-          cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
-          cachedExistingCarnetKeys = data.existingCarnetKeys || [];
-          if (data.todayCarnetEntries) {
-            cachedTodayCarnetEntries = data.todayCarnetEntries;
-          }
-          if (data.deletableCarnetEntries) {
-            cachedDeletableCarnetEntries = data.deletableCarnetEntries;
-          }
-          renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
-          e.target.reset();
-          document.getElementById("panelCarnetAdd").classList.remove("active");
-          statusDiv.textContent = `Sortie ajoutée au carnet de bord pour ${moyen}.`;
-        });
-
-      function populateCarnetEditMoyenPicker(selectedAbbrev) {
-        const options = availableMoyens.map((m) => ({
-          value: m.abreviation,
-          label: `${m.moyenName} (${m.abreviation})`,
-        }));
-        const defaultMoyen =
-          selectedAbbrev || (options.length ? options[0].value : "");
-
-        renderCustomSelect({
-          containerId: "carnetEditMoyenPicker",
-          hiddenInputId: "carnetEditMoyen",
-          options: options,
-          placeholder: "-- Sélectionnez un moyen --",
-          selectedValue: defaultMoyen,
-          onChange: populateCarnetEditSortiePicker,
-        });
-
-        populateCarnetEditSortiePicker(defaultMoyen);
-      }
-
-      function populateCarnetEditSortiePicker(moyenAbbrev) {
-        const abbrevLower = String(moyenAbbrev || "").toLowerCase();
-        const candidates = cachedTodayCarnetEntries.filter(
-          (e) => String(e.moyenUtilise || "").toLowerCase() === abbrevLower,
-        );
-
-        const options = candidates.map((e) => ({
-          value: e.id,
-          label: e.nomSortie || e.id,
-        }));
-
-        const defaultVal = options.length ? options[0].value : "";
-
-        renderCustomSelect({
-          containerId: "carnetEditSortiePicker",
-          hiddenInputId: "carnetEditSortie",
-          options: options,
-          placeholder: options.length
-            ? "-- Sélectionnez une sortie --"
-            : "-- Aucune sortie disponible --",
-          selectedValue: defaultVal,
-          onChange: loadCarnetEditFields,
-        });
-
-        loadCarnetEditFields(defaultVal);
-      }
-
-      function loadCarnetEditFields(eventId) {
-        const fieldsBox = document.getElementById("carnetEditFields");
-        const emptyMsg = document.getElementById("carnetEditEmptyMsg");
-        const moyenLower = String(
-          document.getElementById("carnetEditMoyen").value || "",
-        ).toLowerCase();
-
-        const entry = cachedTodayCarnetEntries.find(
-          (e) =>
-            String(e.id) === String(eventId) &&
-            String(e.moyenUtilise || "").toLowerCase() === moyenLower,
-        );
-
-        if (!entry) {
-          fieldsBox.style.display = "none";
-          emptyMsg.style.display = "block";
-          return;
-        }
-
-        emptyMsg.style.display = "none";
-        fieldsBox.style.display = "block";
-        document.getElementById("carnetKmDepart").value = entry.kmDepart || "";
-        document.getElementById("carnetKmArrivee").value =
-          entry.kmArrivee || "";
-        document.getElementById("carnetNomPilote").value =
-          entry.nomPilote || "";
-        document.getElementById("carnetCommentGeneral").value =
-          entry.commentaireGeneral || "";
-        document.getElementById("carnetCommentTechnique").value =
-          entry.commentaireTechnique || "";
-      }
-
-      document
-        .getElementById("toggleCarnetEditBtn")
-        .addEventListener("click", () => {
-          const panel = document.getElementById("panelCarnetEdit");
-          document.getElementById("panelCarnetAdd").classList.remove("active");
-          document.getElementById("panelCarnetDel").classList.remove("active");
-          document.getElementById("panelCarnetFull").classList.remove("active");
-
-          const willOpen = !panel.classList.contains("active");
-          if (willOpen) {
-            populateCarnetEditMoyenPicker(
-              document.getElementById("carnetEditMoyen").value,
-            );
-            panel.classList.add("active");
-          } else {
-            panel.classList.remove("active");
-          }
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("cancelCarnetEditBtn")
-        .addEventListener("click", () => {
-          document.getElementById("panelCarnetEdit").classList.remove("active");
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("carnetEditForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const moyen = document.getElementById("carnetEditMoyen").value;
-          const eventId = document.getElementById("carnetEditSortie").value;
-          const kmDepart = document
-            .getElementById("carnetKmDepart")
-            .value.trim();
-          const kmArrivee = document
-            .getElementById("carnetKmArrivee")
-            .value.trim();
-
-          if (!moyen || !eventId) {
-            statusDiv.textContent =
-              "Erreur : Sélectionnez un moyen et une sortie.";
-            return;
-          }
-          if (
-            kmDepart !== "" &&
-            kmArrivee !== "" &&
-            !isNaN(Number(kmDepart)) &&
-            !isNaN(Number(kmArrivee)) &&
-            Number(kmArrivee) < Number(kmDepart)
-          ) {
-            statusDiv.textContent =
-              "Erreur : Le kilométrage à l’arrivée doit être supérieur ou égal au départ.";
-            return;
-          }
-
-          const data = await callApi({
-            action: "update_carnet_details",
-            id: eventId,
-            moyen: moyen,
-            kmDepart: kmDepart,
-            kmArrivee: kmArrivee,
-            nomPilote: document.getElementById("carnetNomPilote").value.trim(),
-            commentaireGeneral: document
-              .getElementById("carnetCommentGeneral")
-              .value.trim(),
-            commentaireTechnique: document
-              .getElementById("carnetCommentTechnique")
-              .value.trim(),
-          });
-
-          cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
-          cachedTodayCarnetEntries = data.todayCarnetEntries || [];
-          if (data.deletableCarnetEntries) {
-            cachedDeletableCarnetEntries = data.deletableCarnetEntries;
-          }
-          renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
-          document.getElementById("panelCarnetEdit").classList.remove("active");
-          statusDiv.textContent = `Renseignements enregistrés pour ${moyen}.`;
-        });
-
-      function populateCarnetDelMoyenPicker(selectedAbbrev) {
-        const options = availableMoyens.map((m) => ({
-          value: m.abreviation,
-          label: `${m.moyenName} (${m.abreviation})`,
-        }));
-        const defaultMoyen =
-          selectedAbbrev || (options.length ? options[0].value : "");
-
-        renderCustomSelect({
-          containerId: "carnetDelMoyenPicker",
-          hiddenInputId: "carnetDelMoyen",
-          options: options,
-          placeholder: "-- Sélectionnez un moyen --",
-          selectedValue: defaultMoyen,
-          onChange: populateCarnetDelSortiePicker,
-        });
-
-        populateCarnetDelSortiePicker(defaultMoyen);
-      }
-
-      function populateCarnetDelSortiePicker(moyenAbbrev) {
-        const abbrevLower = String(moyenAbbrev || "").toLowerCase();
-        const candidates = cachedDeletableCarnetEntries.filter(
-          (e) => String(e.moyenUtilise || "").toLowerCase() === abbrevLower,
-        );
-
-        const options = candidates.map((e) => ({
-          value: e.id,
-          label: e.nomSortie || e.id,
-        }));
-
-        const defaultVal = options.length ? options[0].value : "";
-
-        renderCustomSelect({
-          containerId: "carnetDelSortiePicker",
-          hiddenInputId: "carnetDelSortie",
-          options: options,
-          placeholder: options.length
-            ? "-- Sélectionnez une sortie --"
-            : "-- Aucune sortie disponible --",
-          selectedValue: defaultVal,
-        });
-
-        const hasItems = options.length > 0;
-        document.getElementById("carnetDelActions").style.display = hasItems
-          ? "flex"
-          : "none";
-        document.getElementById("carnetDelEmptyMsg").style.display = hasItems
-          ? "none"
-          : "block";
-      }
-
-      document
-        .getElementById("toggleCarnetDelBtn")
-        .addEventListener("click", () => {
-          const panel = document.getElementById("panelCarnetDel");
-          document.getElementById("panelCarnetAdd").classList.remove("active");
-          document.getElementById("panelCarnetEdit").classList.remove("active");
-          document.getElementById("panelCarnetFull").classList.remove("active");
-
-          const willOpen = !panel.classList.contains("active");
-          if (willOpen) {
-            populateCarnetDelMoyenPicker(
-              document.getElementById("carnetDelMoyen").value,
-            );
-            panel.classList.add("active");
-          } else {
-            panel.classList.remove("active");
-          }
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("cancelCarnetDelBtn")
-        .addEventListener("click", () => {
-          document.getElementById("panelCarnetDel").classList.remove("active");
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("carnetDelForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const moyen = document.getElementById("carnetDelMoyen").value;
-          const eventId = document.getElementById("carnetDelSortie").value;
-
-          if (!moyen || !eventId) {
-            statusDiv.textContent =
-              "Erreur : Sélectionnez un moyen et une sortie à supprimer.";
-            return;
-          }
-          if (
-            !confirm(
-              `Supprimer définitivement cette sortie du carnet de bord pour ${moyen} ?`,
-            )
-          ) {
-            return;
-          }
-
-          const data = await callApi({
-            action: "delete_carnet_entry",
-            id: eventId,
-            moyen: moyen,
-          });
-
-          cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
-          cachedExistingCarnetKeys = data.existingCarnetKeys || [];
-          cachedTodayCarnetEntries = data.todayCarnetEntries || [];
-          cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
-          renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
-          document.getElementById("panelCarnetDel").classList.remove("active");
-          statusDiv.textContent = `Sortie supprimée du carnet de bord pour ${moyen}.`;
-        });
-
-      function populateCarnetFullMoyenPicker(selectedAbbrev) {
-        const options = availableMoyens.map((m) => ({
-          value: m.abreviation,
-          label: `${m.moyenName} (${m.abreviation})`,
-        }));
-        const defaultMoyen =
-          selectedAbbrev || (options.length ? options[0].value : "");
-
-        renderCustomSelect({
-          containerId: "carnetFullMoyenPicker",
-          hiddenInputId: "carnetFullMoyen",
-          options: options,
-          placeholder: "-- Sélectionnez un moyen --",
-          selectedValue: defaultMoyen,
-          onChange: loadFullCarnetForMoyen,
-        });
-
-        if (defaultMoyen) {
-          loadFullCarnetForMoyen(defaultMoyen);
-        }
-      }
-
-      async function loadFullCarnetForMoyen(moyenAbbrev) {
-        const listContainer = document.getElementById("carnetFullList");
-        listContainer.textContent = "";
-
-        if (!moyenAbbrev) return;
-
-        const data = await callApi({
-          action: "get_full_carnet",
-          moyen: moyenAbbrev,
-        });
-
-        const entries = data.entries || [];
-        if (!entries.length) {
-          const emptyLi = document.createElement("li");
-          emptyLi.className = "carnet-item";
-          const emptyDiv = document.createElement("div");
-          emptyDiv.className = "carnet-empty";
-          emptyDiv.textContent =
-            "Aucune sortie enregistrée dans le carnet pour ce moyen.";
-          emptyLi.appendChild(emptyDiv);
-          listContainer.appendChild(emptyLi);
-          return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        entries.forEach((s) => {
-          const li = document.createElement("li");
-          li.className = "carnet-item";
-          buildCarnetSortieDetails(li, s);
-          fragment.appendChild(li);
-        });
-        listContainer.appendChild(fragment);
-      }
-
-      document
-        .getElementById("toggleCarnetFullBtn")
-        .addEventListener("click", () => {
-          const panel = document.getElementById("panelCarnetFull");
-          document.getElementById("panelCarnetAdd").classList.remove("active");
-          document.getElementById("panelCarnetEdit").classList.remove("active");
-          document.getElementById("panelCarnetDel").classList.remove("active");
-
-          const willOpen = !panel.classList.contains("active");
-          if (willOpen) {
-            panel.classList.add("active");
-            populateCarnetFullMoyenPicker(
-              document.getElementById("carnetFullMoyen").value,
-            );
-          } else {
-            panel.classList.remove("active");
-          }
-          statusDiv.textContent = "";
-        });
-
-      document
-        .getElementById("closeCarnetFullBtn")
-        .addEventListener("click", () => {
-          document.getElementById("panelCarnetFull").classList.remove("active");
-          statusDiv.textContent = "";
-        });
 
       function renderSortiesList(records) {
         sortiesList.textContent = "";
@@ -2210,64 +1229,176 @@
         records.forEach((item) => {
           const li = document.createElement("li");
           li.className = "sortie-item";
+          if (item.canEdit) li.classList.add("org-lieu");
 
-          if (item.canEdit) {
-            li.classList.add("org-lieu");
-          }
-
+          // Ligne 1 : - dim. 27-12-26 / 18:49 - 19:50 / LePort  [badge places]
           const line1 = document.createElement("div");
           line1.className = "sortie-line1";
           line1.textContent = `- ${item.nomSortie}`;
+
+          const cap = item.capaciteMax || capaciteMax;
+          if (cap > 0) {
+            const badgePlaces = document.createElement("span");
+            const prises = item.totalPlacesPrises || 0;
+            badgePlaces.className = "badge-places" + (prises >= cap ? " full" : "");
+            badgePlaces.textContent = `${prises}/${cap} places`;
+            line1.appendChild(badgePlaces);
+          }
           li.appendChild(line1);
 
-          const inscritsTxt = formatParticipantsList(item.participantNames);
-          const fullComment = String(item.commentaire || "").trim();
-          const shortComment = formatShortComment(fullComment);
-          const isTruncated = fullComment.length > 15;
-
-          const line2 = document.createElement("div");
-          line2.className = "sortie-line2";
-
-          let isExpanded = false;
-          const updateLine2Text = () => {
-            const displayedComment = isExpanded ? fullComment : shortComment;
-            const commentSuffix = displayedComment
-              ? `   - ${displayedComment}`
-              : "";
-            line2.textContent = `>  ${inscritsTxt}${commentSuffix}`;
-          };
-
-          updateLine2Text();
-          li.appendChild(line2);
-
-          if (isTruncated) {
-            li.classList.add("expandable");
-            li.addEventListener("click", (e) => {
-              if (e.target.closest("button")) return;
-              isExpanded = !isExpanded;
-              li.classList.toggle("expanded", isExpanded);
-              updateLine2Text();
-            });
+          // Ligne 2 : > Skipper: Michel - petit commentaire sur la sortie
+          const parts2 = [];
+          if (item.skipper) parts2.push(`Skipper: ${item.skipper}`);
+          if (item.commentaire) parts2.push(item.commentaire);
+          if (parts2.length) {
+            const line2 = document.createElement("div");
+            line2.className = "sortie-line2";
+            line2.textContent = `> ${parts2.join(" - ")}`;
+            li.appendChild(line2);
           }
 
+          // Bloc Réservations
+          const resBlock = document.createElement("div");
+          resBlock.className = "reservations-block";
+
+          const resTitle = document.createElement("div");
+          resTitle.className = "reservations-title";
+          resTitle.textContent = "Réservations:";
+          resBlock.appendChild(resTitle);
+
+          const reservations = item.reservations || [];
+          if (!reservations.length) {
+            const emptyRes = document.createElement("div");
+            emptyRes.className = "reservation-empty";
+            emptyRes.textContent = "Aucune réservation";
+            resBlock.appendChild(emptyRes);
+          } else {
+            const ulRes = document.createElement("ul");
+            ulRes.className = "reservations-list";
+            reservations.forEach((r) => {
+              const rLi = document.createElement("li");
+              rLi.textContent = `${r.nom} (${r.places}pl)${r.descriptif ? " " + r.descriptif : ""}`;
+              ulRes.appendChild(rLi);
+            });
+            resBlock.appendChild(ulRes);
+          }
+          li.appendChild(resBlock);
+
+          // Bouton & formulaire en ligne de réservation pour les participants
           if (item.canInscrire) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `btn-sm ${item.estInscrit ? "btn-del" : "btn-add"}`;
-            btn.textContent = item.estInscrit ? "Me désinscrire" : "M'inscrire";
-            btn.addEventListener("click", async (e) => {
-              e.stopPropagation();
+            const myRes = item.myReservation || null;
+            const maxForMe = (item.placesRestantes || 0) + (myRes ? myRes.places : 0);
+
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = `btn-sm ${myRes ? "btn-edit" : "btn-add"}`;
+            if (!myRes && maxForMe <= 0) {
+              toggleBtn.textContent = "Complet";
+              toggleBtn.disabled = true;
+            } else {
+              toggleBtn.textContent = myRes
+                ? `Modifier ma réservation (${myRes.places}pl)`
+                : "Réserver des places";
+            }
+
+            const formBox = document.createElement("div");
+            formBox.className = "reservation-form-inline";
+
+            const rowDiv = document.createElement("div");
+            rowDiv.className = "row-2";
+
+            const placesCol = document.createElement("div");
+            const placesLbl = document.createElement("label");
+            placesLbl.style.marginTop = "0";
+            placesLbl.textContent = `Nombre de places (max : ${maxForMe})`;
+            const placesSelect = document.createElement("select");
+            for (let n = 1; n <= Math.max(1, maxForMe); n++) {
+              const opt = document.createElement("option");
+              opt.value = String(n);
+              opt.textContent = `${n} place${n > 1 ? "s" : ""}`;
+              if (myRes && myRes.places === n) opt.selected = true;
+              placesSelect.appendChild(opt);
+            }
+            placesCol.appendChild(placesLbl);
+            placesCol.appendChild(placesSelect);
+
+            const descCol = document.createElement("div");
+            const descLbl = document.createElement("label");
+            descLbl.style.marginTop = "0";
+            descLbl.textContent = "Descriptif invités (facultatif)";
+            const descInput = document.createElement("input");
+            descInput.type = "text";
+            descInput.maxLength = 120;
+            descInput.placeholder = "Ex. : 1 adulte et 1 enfant";
+            descInput.value = myRes ? myRes.descriptif || "" : "";
+            descCol.appendChild(descLbl);
+            descCol.appendChild(descInput);
+
+            rowDiv.appendChild(placesCol);
+            rowDiv.appendChild(descCol);
+            formBox.appendChild(rowDiv);
+
+            const actionsDiv = document.createElement("div");
+            actionsDiv.className = "toolbar";
+            actionsDiv.style.marginTop = "0.65rem";
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "button";
+            saveBtn.className = "btn-add btn-sm";
+            saveBtn.style.marginTop = "0";
+            saveBtn.textContent = "Enregistrer";
+            saveBtn.addEventListener("click", async () => {
               const data = await callApi({
-                action: "toggle_inscription",
+                action: "save_reservation",
                 id: item.id,
+                places: parseInt(placesSelect.value, 10),
+                descriptif: descInput.value.trim(),
               });
               cachedRecords = data.records || [];
               renderApp();
-              statusDiv.textContent = item.estInscrit
-                ? "Désinscription enregistrée."
-                : "Inscription confirmée !";
+              statusDiv.textContent = "Réservation enregistrée.";
             });
-            li.appendChild(btn);
+            actionsDiv.appendChild(saveBtn);
+
+            if (myRes) {
+              const delResBtn = document.createElement("button");
+              delResBtn.type = "button";
+              delResBtn.className = "btn-del btn-sm";
+              delResBtn.style.marginTop = "0";
+              delResBtn.textContent = "Annuler ma réservation";
+              delResBtn.addEventListener("click", async () => {
+                if (!confirm("Annuler votre réservation pour cette sortie ?")) return;
+                const data = await callApi({
+                  action: "save_reservation",
+                  id: item.id,
+                  places: 0,
+                  descriptif: "",
+                });
+                cachedRecords = data.records || [];
+                renderApp();
+                statusDiv.textContent = "Réservation annulée.";
+              });
+              actionsDiv.appendChild(delResBtn);
+            }
+
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "btn-neutral btn-sm";
+            closeBtn.style.marginTop = "0";
+            closeBtn.textContent = "Fermer";
+            closeBtn.addEventListener("click", () => {
+              formBox.classList.remove("open");
+            });
+            actionsDiv.appendChild(closeBtn);
+
+            formBox.appendChild(actionsDiv);
+
+            toggleBtn.addEventListener("click", () => {
+              formBox.classList.toggle("open");
+            });
+
+            li.appendChild(toggleBtn);
+            li.appendChild(formBox);
           }
 
           fragment.appendChild(li);
@@ -2325,7 +1456,6 @@
         const selected = cachedRecords.find((r) => r.id === selectedId);
         if (!selected) {
           editForm.style.display = "none";
-          currentEditParticipantIds = [];
           return;
         }
         const startParts = splitIsoToLocal(selected.debut);
@@ -2337,17 +1467,11 @@
         editDateInput.dataset.lockedDate = startParts.date;
         document.getElementById("editStart").value = startParts.time;
         document.getElementById("editEnd").value = endParts.time;
-        document.getElementById("editComment").value =
-          selected.commentaire || "";
-
-        currentEditParticipantIds = selected.participantIds || [];
+        document.getElementById("editComment").value = selected.commentaire || "";
         document.getElementById("editParticipantsDisplay").textContent =
-          formatParticipantsList(selected.participantNames);
+          formatReservationsSummary(selected.reservations);
 
-        const lieuxOptions = currentUser.lieux.map((l) => ({
-          value: l,
-          label: l,
-        }));
+        const lieuxOptions = currentUser.lieux.map((l) => ({ value: l, label: l }));
         renderCustomSelect({
           containerId: "editLieuPicker",
           hiddenInputId: "editLieu",
@@ -2357,12 +1481,13 @@
           onChange: updatePreviews,
         });
 
-        document.querySelectorAll("#editMoyensGroup input").forEach((cb) => {
-          cb.checked = isSingleMoyen()
-            ? true
-            : selected.moyensUtilises.includes(cb.value);
+        renderCustomSelect({
+          containerId: "editSkipperPicker",
+          hiddenInputId: "editSkipper",
+          options: buildSkipperOptions(),
+          placeholder: "-- Aucun skipper désigné --",
+          selectedValue: selected.skipper || "",
         });
-
 
         updatePreviews();
         editForm.style.display = "block";
@@ -2372,66 +1497,54 @@
         const box = document.getElementById("deleteParticipantsBox");
         const display = document.getElementById("deleteParticipantsDisplay");
         const selected = cachedRecords.find((r) => r.id === selectedId);
-
         if (!selected) {
           box.style.display = "none";
           display.textContent = "";
           return;
         }
-
-        display.textContent = formatParticipantsList(selected.participantNames);
+        display.textContent = formatReservationsSummary(selected.reservations);
         box.style.display = "block";
       }
 
-      document
-        .getElementById("addForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const dateStr = document.getElementById("addDate").value;
-          const startStr = document.getElementById("addStart").value;
-          const endStr = document.getElementById("addEnd").value;
-          const lieuVal = document.getElementById("addLieu").value;
-          const moyens = getCheckedValues("addMoyensGroup");
-          const todayStr = getTodayLocalStr();
+      document.getElementById("addForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const dateStr = document.getElementById("addDate").value;
+        const startStr = document.getElementById("addStart").value;
+        const endStr = document.getElementById("addEnd").value;
+        const lieuVal = document.getElementById("addLieu").value;
+        const skipperVal = document.getElementById("addSkipper").value;
+        const todayStr = getTodayLocalStr();
 
-          if (!dateStr || dateStr < todayStr) {
-            statusDiv.textContent =
-              "Erreur : La date de la sortie ne peut pas être antérieure à aujourd’hui.";
-            return;
-          }
-          if (!lieuVal) {
-            statusDiv.textContent = "Erreur : Sélectionnez un lieu.";
-            return;
-          }
-          if (endStr <= startStr) {
-            statusDiv.textContent =
-              "Erreur : L’heure de fin doit être postérieure à l’heure de début.";
-            return;
-          }
-          if (!moyens.length) {
-            statusDiv.textContent = "Erreur : Cochez au moins un moyen commun.";
-            return;
-          }
+        if (!dateStr || dateStr < todayStr) {
+          statusDiv.textContent = "Erreur : La date ne peut pas être antérieure à aujourd’hui.";
+          return;
+        }
+        if (!lieuVal) {
+          statusDiv.textContent = "Erreur : Sélectionnez un lieu.";
+          return;
+        }
+        if (endStr <= startStr) {
+          statusDiv.textContent = "Erreur : L’heure de fin doit être postérieure à l’heure de début.";
+          return;
+        }
 
-          const data = await callApi({
-            action: "create",
-            debut: toIsoWithOffset(dateStr, startStr),
-            fin: toIsoWithOffset(dateStr, endStr),
-            lieu: lieuVal,
-            moyensUtilises: moyens,
-            commentaire: document.getElementById("addComment").value.trim(),
-            participantIds: [],
-          });
-
-          cachedRecords = data.records || [];
-          renderApp();
-          e.target.reset();
-          initOrganizerForms();
-          document
-            .querySelectorAll("#orgControls .panel")
-            .forEach((p) => p.classList.remove("active"));
-          statusDiv.textContent = "Sortie créée et invitations envoyées.";
+        const data = await callApi({
+          action: "create",
+          debut: toIsoWithOffset(dateStr, startStr),
+          fin: toIsoWithOffset(dateStr, endStr),
+          lieu: lieuVal,
+          skipper: skipperVal,
+          moyensUtilises: [getPrimaryMoyenAbbrev()],
+          commentaire: document.getElementById("addComment").value.trim(),
         });
+
+        cachedRecords = data.records || [];
+        renderApp();
+        e.target.reset();
+        initOrganizerForms();
+        document.querySelectorAll("#orgControls .panel").forEach((p) => p.classList.remove("active"));
+        statusDiv.textContent = "Sortie créée et notifications envoyées.";
+      });
 
       editForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -2440,23 +1553,10 @@
         const startStr = document.getElementById("editStart").value;
         const endStr = document.getElementById("editEnd").value;
         const lieuVal = document.getElementById("editLieu").value;
-        const moyens = getCheckedValues("editMoyensGroup");
+        const skipperVal = document.getElementById("editSkipper").value;
 
-        if (!dateStr) {
-          statusDiv.textContent = "Erreur : Date d’origine introuvable.";
-          return;
-        }
-        if (!lieuVal) {
-          statusDiv.textContent = "Erreur : Sélectionnez un lieu.";
-          return;
-        }
-        if (endStr <= startStr) {
-          statusDiv.textContent =
-            "Erreur : L’heure de fin doit être postérieure à l’heure de début.";
-          return;
-        }
-        if (!moyens.length) {
-          statusDiv.textContent = "Erreur : Cochez au moins un moyen commun.";
+        if (!dateStr || !lieuVal || endStr <= startStr) {
+          statusDiv.textContent = "Erreur : Vérifiez les horaires et le lieu.";
           return;
         }
 
@@ -2466,59 +1566,400 @@
           debut: toIsoWithOffset(dateStr, startStr),
           fin: toIsoWithOffset(dateStr, endStr),
           lieu: lieuVal,
-          moyensUtilises: moyens,
+          skipper: skipperVal,
+          moyensUtilises: [getPrimaryMoyenAbbrev()],
           commentaire: document.getElementById("editComment").value.trim(),
-          participantIds: currentEditParticipantIds,
         });
 
         cachedRecords = data.records || [];
         renderApp();
-        document
-          .querySelectorAll("#orgControls .panel")
-          .forEach((p) => p.classList.remove("active"));
-        statusDiv.textContent = "Sortie et invitations mises à jour.";
+        document.querySelectorAll("#orgControls .panel").forEach((p) => p.classList.remove("active"));
+        statusDiv.textContent = "Sortie mise à jour.";
       });
 
-      document
-        .getElementById("deleteForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const targetId = document.getElementById("deleteSelect").value;
-          if (!targetId) {
-            statusDiv.textContent =
-              "Erreur : Sélectionnez une sortie à supprimer.";
-            return;
+      document.getElementById("deleteForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const targetId = document.getElementById("deleteSelect").value;
+        if (!targetId) {
+          statusDiv.textContent = "Erreur : Sélectionnez une sortie à supprimer.";
+          return;
+        }
+        if (!confirm("Supprimer définitivement cette sortie ?")) return;
+
+        const data = await callApi({ action: "delete", id: targetId });
+        cachedRecords = data.records || [];
+        renderApp();
+        document.querySelectorAll("#orgControls .panel").forEach((p) => p.classList.remove("active"));
+        statusDiv.textContent = "Sortie supprimée.";
+      });
+
+      // --- INFOS TECHNIQUES ---
+      function formatFrDate(dateStr) {
+        if (!dateStr) return "";
+        const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : String(dateStr);
+      }
+
+      function renderInfosTechniques(infosList) {
+        const container = document.getElementById("infosTechList");
+        container.textContent = "";
+        const items = infosList && infosList.length ? infosList : availableMoyens.map((m) => ({
+          moyenName: m.moyenName, abreviation: m.abreviation, date: null, texte: ""
+        }));
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "info-tech-item";
+          const header = document.createElement("div");
+          header.className = "info-tech-header";
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = `${item.moyenName} (${item.abreviation})`;
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "info-tech-date";
+          dateSpan.textContent = item.date ? `Mise à jour le ${formatFrDate(item.date)}` : "Aucune mise à jour";
+          header.appendChild(titleSpan);
+          header.appendChild(dateSpan);
+          const body = document.createElement("p");
+          body.className = "info-tech-body";
+          body.textContent = item.texte || "Aucune information technique enregistrée.";
+          li.appendChild(header);
+          li.appendChild(body);
+          container.appendChild(li);
+        });
+      }
+
+      document.getElementById("toggleInfoTechBtn").addEventListener("click", () => {
+        const panel = document.getElementById("panelInfoTech");
+        document.getElementById("panelInfoTechHistory").classList.remove("active");
+        const abbrev = getPrimaryMoyenAbbrev();
+        document.getElementById("infoTechMoyen").value = abbrev;
+        const found = cachedInfosTechniques.find((i) => i.abreviation === abbrev);
+        document.getElementById("infoTechText").value = found ? found.texte || "" : "";
+        panel.classList.toggle("active");
+      });
+
+      document.getElementById("cancelInfoTechBtn").addEventListener("click", () => {
+        document.getElementById("panelInfoTech").classList.remove("active");
+      });
+
+      document.getElementById("infoTechForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = await callApi({
+          action: "update_info_tech",
+          moyen: document.getElementById("infoTechMoyen").value || getPrimaryMoyenAbbrev(),
+          texte: document.getElementById("infoTechText").value.trim(),
+        });
+        cachedInfosTechniques = data.infosTechniques || [];
+        renderInfosTechniques(cachedInfosTechniques);
+        document.getElementById("panelInfoTech").classList.remove("active");
+        statusDiv.textContent = "Informations techniques mises à jour.";
+      });
+
+      document.getElementById("toggleInfoTechHistoryBtn").addEventListener("click", async () => {
+        const panel = document.getElementById("panelInfoTechHistory");
+        document.getElementById("panelInfoTech").classList.remove("active");
+        const willOpen = !panel.classList.contains("active");
+        panel.classList.toggle("active", willOpen);
+        if (willOpen) {
+          const data = await callApi({
+            action: "get_info_tech_history",
+            moyen: getPrimaryMoyenAbbrev(),
+          });
+          const list = document.getElementById("infoTechHistoryList");
+          list.textContent = "";
+          (data.entries || []).forEach((entry) => {
+            const li = document.createElement("li");
+            li.className = "info-tech-item";
+            const h = document.createElement("div");
+            h.className = "info-tech-header";
+            h.textContent = entry.date ? `Mise à jour du ${formatFrDate(entry.date)}` : "Date non renseignée";
+            const b = document.createElement("p");
+            b.className = "info-tech-body";
+            b.textContent = entry.texte || "";
+            li.appendChild(h);
+            li.appendChild(b);
+            list.appendChild(li);
+          });
+        }
+      });
+
+      document.getElementById("closeInfoTechHistoryBtn").addEventListener("click", () => {
+        document.getElementById("panelInfoTechHistory").classList.remove("active");
+      });
+
+      // --- CARNET DE BORD ---
+      function buildCarnetSortieDetails(containerLi, s) {
+        const line1 = document.createElement("div");
+        line1.className = "carnet-sortie-line1";
+        line1.textContent = `- ${s.nomSortie}`;
+        containerLi.appendChild(line1);
+
+        const line2 = document.createElement("div");
+        line2.className = "carnet-sortie-line2";
+        const inscritsTxt = s.participantNames && s.participantNames.length ? s.participantNames.join(" / ") : "Aucun inscrit";
+        line2.textContent = `> ${inscritsTxt}${s.commentaire ? " - " + s.commentaire : ""}`;
+        containerLi.appendChild(line2);
+
+        const rensTitle = document.createElement("div");
+        rensTitle.className = "carnet-renseignements-title";
+        rensTitle.textContent = "Renseignements :";
+        containerLi.appendChild(rensTitle);
+
+        const ul = document.createElement("ul");
+        ul.className = "carnet-details";
+        const addLine = (t) => { const d = document.createElement("li"); d.textContent = t; ul.appendChild(d); };
+        addLine(`- Compteur départ : ${s.kmDepart || "Non renseigné"}`);
+        addLine(`- Compteur arrivée : ${s.kmArrivee || "Non renseigné"}`);
+        addLine(`- Skipper : ${s.nomPilote || "Non renseigné"}`);
+        const dG = document.createElement("li");
+        dG.textContent = "- Commentaire général / Météo :";
+        const vG = document.createElement("div");
+        vG.className = "carnet-subvalue";
+        vG.textContent = s.commentaireGeneral || "Non renseigné";
+        dG.appendChild(vG);
+        ul.appendChild(dG);
+        const dT = document.createElement("li");
+        dT.textContent = "- Événements techniques :";
+        const vT = document.createElement("div");
+        vT.className = "carnet-subvalue";
+        vT.textContent = s.commentaireTechnique || "Non renseigné";
+        dT.appendChild(vT);
+        ul.appendChild(dT);
+        containerLi.appendChild(ul);
+      }
+
+      function renderDernieresSortiesCarnets(carnetsList) {
+        const container = document.getElementById("carnetsLastList");
+        container.textContent = "";
+        (carnetsList || []).forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "carnet-item";
+          const title = document.createElement("div");
+          title.className = "carnet-moyen-title";
+          title.textContent = `${item.moyenName} :`;
+          li.appendChild(title);
+          if (!item.sortie) {
+            const e = document.createElement("div");
+            e.className = "carnet-empty";
+            e.textContent = "Non renseignée";
+            li.appendChild(e);
+          } else {
+            buildCarnetSortieDetails(li, item.sortie);
           }
-          if (
-            !confirm(
-              "Supprimer définitivement cette sortie et annuler les invitations ?",
-            )
-          )
-            return;
-
-          const data = await callApi({ action: "delete", id: targetId });
-          cachedRecords = data.records || [];
-          renderApp();
-          document
-            .querySelectorAll("#orgControls .panel")
-            .forEach((p) => p.classList.remove("active"));
-          statusDiv.textContent = "Sortie supprimée et invitations annulées.";
+          container.appendChild(li);
         });
+      }
 
-      document
-        .getElementById("refreshBtn")
-        .addEventListener("click", async () => {
-          const data = await callApi({ action: "list" });
-          availableMoyens = data.moyens || availableMoyens;
-          cachedRecords = data.records || [];
-          cachedInfosTechniques = data.infosTechniques || [];
-          cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
-          cachedExistingCarnetKeys = data.existingCarnetKeys || [];
-          cachedTodayCarnetEntries = data.todayCarnetEntries || [];
-          cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
-          renderApp();
-          statusDiv.textContent = "Liste actualisée.";
+      document.getElementById("toggleCarnetAddBtn").addEventListener("click", () => {
+        const panel = document.getElementById("panelCarnetAdd");
+        document.getElementById("panelCarnetEdit").classList.remove("active");
+        document.getElementById("panelCarnetDel").classList.remove("active");
+        document.getElementById("panelCarnetFull").classList.remove("active");
+        const willOpen = !panel.classList.contains("active");
+        panel.classList.toggle("active", willOpen);
+        if (willOpen) {
+          const abbrev = getPrimaryMoyenAbbrev();
+          document.getElementById("carnetAddMoyen").value = abbrev;
+          const todayStr = getTodayLocalStr();
+          const cands = cachedRecords.filter((r) => splitIsoToLocal(r.debut).date === todayStr);
+          const opts = cands.map((r) => ({ value: r.id, label: r.nomSortie }));
+          opts.push({ value: "autre", label: "Autre (saisie manuelle)" });
+          renderCustomSelect({
+            containerId: "carnetAddSortiePicker",
+            hiddenInputId: "carnetAddSortie",
+            options: opts,
+            placeholder: "-- Sélectionnez une sortie --",
+            selectedValue: opts[0].value,
+            onChange: (v) => {
+              document.getElementById("carnetAutreFields").style.display = v === "autre" ? "block" : "none";
+            },
+          });
+          document.getElementById("carnetAutreFields").style.display = opts[0].value === "autre" ? "block" : "none";
+        }
+      });
+
+      document.getElementById("cancelCarnetAddBtn").addEventListener("click", () => {
+        document.getElementById("panelCarnetAdd").classList.remove("active");
+      });
+
+      document.getElementById("carnetAddForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const sortieVal = document.getElementById("carnetAddSortie").value;
+        const moyen = getPrimaryMoyenAbbrev();
+        const payload = sortieVal === "autre"
+          ? {
+              action: "add_carnet_entry",
+              mode: "autre",
+              moyen,
+              date: document.getElementById("carnetAutreDate").value,
+              startTime: document.getElementById("carnetAutreStart").value,
+              endTime: document.getElementById("carnetAutreEnd").value,
+              lieu: document.getElementById("carnetAutreLieu").value.trim(),
+              commentaire: document.getElementById("carnetAutreComment").value.trim(),
+              participants: document.getElementById("carnetAutreParticipants").value.trim(),
+            }
+          : { action: "add_carnet_entry", mode: "event", moyen, eventId: sortieVal };
+
+        const data = await callApi(payload);
+        cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
+        cachedExistingCarnetKeys = data.existingCarnetKeys || [];
+        cachedTodayCarnetEntries = data.todayCarnetEntries || [];
+        cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
+        renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
+        document.getElementById("panelCarnetAdd").classList.remove("active");
+        statusDiv.textContent = "Sortie ajoutée au carnet de bord.";
+      });
+
+      document.getElementById("toggleCarnetEditBtn").addEventListener("click", () => {
+        const panel = document.getElementById("panelCarnetEdit");
+        document.getElementById("panelCarnetAdd").classList.remove("active");
+        document.getElementById("panelCarnetDel").classList.remove("active");
+        document.getElementById("panelCarnetFull").classList.remove("active");
+        const willOpen = !panel.classList.contains("active");
+        panel.classList.toggle("active", willOpen);
+        if (willOpen) {
+          const abbrev = getPrimaryMoyenAbbrev();
+          document.getElementById("carnetEditMoyen").value = abbrev;
+          const cands = cachedTodayCarnetEntries;
+          const opts = cands.map((e) => ({ value: e.id, label: e.nomSortie || e.id }));
+          const defaultVal = opts.length ? opts[0].value : "";
+          renderCustomSelect({
+            containerId: "carnetEditSortiePicker",
+            hiddenInputId: "carnetEditSortie",
+            options: opts,
+            placeholder: "-- Aucune sortie --",
+            selectedValue: defaultVal,
+            onChange: (id) => {
+              const entry = cachedTodayCarnetEntries.find((x) => x.id === id);
+              document.getElementById("carnetEditFields").style.display = entry ? "block" : "none";
+              document.getElementById("carnetEditEmptyMsg").style.display = entry ? "none" : "block";
+              if (entry) {
+                document.getElementById("carnetKmDepart").value = entry.kmDepart || "";
+                document.getElementById("carnetKmArrivee").value = entry.kmArrivee || "";
+                document.getElementById("carnetNomPilote").value = entry.nomPilote || "";
+                document.getElementById("carnetCommentGeneral").value = entry.commentaireGeneral || "";
+                document.getElementById("carnetCommentTechnique").value = entry.commentaireTechnique || "";
+              }
+            },
+          });
+          const entry = cachedTodayCarnetEntries.find((x) => x.id === defaultVal);
+          document.getElementById("carnetEditFields").style.display = entry ? "block" : "none";
+          document.getElementById("carnetEditEmptyMsg").style.display = entry ? "none" : "block";
+          if (entry) {
+            document.getElementById("carnetKmDepart").value = entry.kmDepart || "";
+            document.getElementById("carnetKmArrivee").value = entry.kmArrivee || "";
+            document.getElementById("carnetNomPilote").value = entry.nomPilote || "";
+            document.getElementById("carnetCommentGeneral").value = entry.commentaireGeneral || "";
+            document.getElementById("carnetCommentTechnique").value = entry.commentaireTechnique || "";
+          }
+        }
+      });
+
+      document.getElementById("cancelCarnetEditBtn").addEventListener("click", () => {
+        document.getElementById("panelCarnetEdit").classList.remove("active");
+      });
+
+      document.getElementById("carnetEditForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = await callApi({
+          action: "update_carnet_details",
+          id: document.getElementById("carnetEditSortie").value,
+          moyen: getPrimaryMoyenAbbrev(),
+          kmDepart: document.getElementById("carnetKmDepart").value.trim(),
+          kmArrivee: document.getElementById("carnetKmArrivee").value.trim(),
+          nomPilote: document.getElementById("carnetNomPilote").value.trim(),
+          commentaireGeneral: document.getElementById("carnetCommentGeneral").value.trim(),
+          commentaireTechnique: document.getElementById("carnetCommentTechnique").value.trim(),
         });
+        cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
+        cachedTodayCarnetEntries = data.todayCarnetEntries || [];
+        cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
+        renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
+        document.getElementById("panelCarnetEdit").classList.remove("active");
+        statusDiv.textContent = "Renseignements enregistrés.";
+      });
+
+      document.getElementById("toggleCarnetDelBtn").addEventListener("click", () => {
+        const panel = document.getElementById("panelCarnetDel");
+        document.getElementById("panelCarnetAdd").classList.remove("active");
+        document.getElementById("panelCarnetEdit").classList.remove("active");
+        document.getElementById("panelCarnetFull").classList.remove("active");
+        const willOpen = !panel.classList.contains("active");
+        panel.classList.toggle("active", willOpen);
+        if (willOpen) {
+          const opts = cachedDeletableCarnetEntries.map((e) => ({ value: e.id, label: e.nomSortie || e.id }));
+          renderCustomSelect({
+            containerId: "carnetDelSortiePicker",
+            hiddenInputId: "carnetDelSortie",
+            options: opts,
+            placeholder: "-- Aucune sortie --",
+            selectedValue: opts.length ? opts[0].value : "",
+          });
+          document.getElementById("carnetDelActions").style.display = opts.length ? "flex" : "none";
+          document.getElementById("carnetDelEmptyMsg").style.display = opts.length ? "none" : "block";
+        }
+      });
+
+      document.getElementById("cancelCarnetDelBtn").addEventListener("click", () => {
+        document.getElementById("panelCarnetDel").classList.remove("active");
+      });
+
+      document.getElementById("carnetDelForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!confirm("Supprimer définitivement cette sortie du carnet de bord ?")) return;
+        const data = await callApi({
+          action: "delete_carnet_entry",
+          id: document.getElementById("carnetDelSortie").value,
+          moyen: getPrimaryMoyenAbbrev(),
+        });
+        cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
+        cachedTodayCarnetEntries = data.todayCarnetEntries || [];
+        cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
+        renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
+        document.getElementById("panelCarnetDel").classList.remove("active");
+        statusDiv.textContent = "Sortie supprimée du carnet.";
+      });
+
+      document.getElementById("toggleCarnetFullBtn").addEventListener("click", async () => {
+        const panel = document.getElementById("panelCarnetFull");
+        document.getElementById("panelCarnetAdd").classList.remove("active");
+        document.getElementById("panelCarnetEdit").classList.remove("active");
+        document.getElementById("panelCarnetDel").classList.remove("active");
+        const willOpen = !panel.classList.contains("active");
+        panel.classList.toggle("active", willOpen);
+        if (willOpen) {
+          const data = await callApi({
+            action: "get_full_carnet",
+            moyen: getPrimaryMoyenAbbrev(),
+          });
+          const list = document.getElementById("carnetFullList");
+          list.textContent = "";
+          (data.entries || []).forEach((s) => {
+            const li = document.createElement("li");
+            li.className = "carnet-item";
+            buildCarnetSortieDetails(li, s);
+            list.appendChild(li);
+          });
+        }
+      });
+
+      document.getElementById("closeCarnetFullBtn").addEventListener("click", () => {
+        document.getElementById("panelCarnetFull").classList.remove("active");
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", async () => {
+        const data = await callApi({ action: "list" });
+        availableMoyens = data.moyens || availableMoyens;
+        availableSkippers = data.availableSkippers || availableSkippers;
+        capaciteMax = data.capaciteMax || capaciteMax;
+        cachedRecords = data.records || [];
+        cachedInfosTechniques = data.infosTechniques || [];
+        cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
+        cachedExistingCarnetKeys = data.existingCarnetKeys || [];
+        cachedTodayCarnetEntries = data.todayCarnetEntries || [];
+        cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
+        renderApp();
+        statusDiv.textContent = "Liste actualisée.";
+      });
     </script>
   </body>
 </html>
