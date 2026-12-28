@@ -804,16 +804,7 @@
           <div id="carnetEditSortiePicker" class="custom-select"></div>
 
           <div id="carnetEditFields" style="display:none; margin-top:0.75rem; padding-top:0.75rem; border-top:1px dashed #9ca3af;">
-            <div class="row-2">
-              <div>
-                <label for="carnetKmDepart">Compteur départ (heures/milles)</label>
-                <input type="text" id="carnetKmDepart" inputmode="decimal" placeholder="Ex. : 124.5" />
-              </div>
-              <div>
-                <label for="carnetKmArrivee">Compteur arrivée (heures/milles)</label>
-                <input type="text" id="carnetKmArrivee" inputmode="decimal" placeholder="Ex. : 126.2" />
-              </div>
-            </div>
+
 
             <label for="carnetNomPilote">Nom du skipper</label>
             <input type="text" id="carnetNomPilote" placeholder="Ex. : Michel" />
@@ -1731,8 +1722,6 @@
         const ul = document.createElement("ul");
         ul.className = "carnet-details";
         const addLine = (t) => { const d = document.createElement("li"); d.textContent = t; ul.appendChild(d); };
-        addLine(`- Compteur départ : ${s.kmDepart || "Non renseigné"}`);
-        addLine(`- Compteur arrivée : ${s.kmArrivee || "Non renseigné"}`);
         addLine(`- Skipper : ${s.nomPilote || "Non renseigné"}`);
         const dG = document.createElement("li");
         dG.textContent = "- Commentaire général / Météo :";
@@ -1857,8 +1846,6 @@
               document.getElementById("carnetEditFields").style.display = entry ? "block" : "none";
               document.getElementById("carnetEditEmptyMsg").style.display = entry ? "none" : "block";
               if (entry) {
-                document.getElementById("carnetKmDepart").value = entry.kmDepart || "";
-                document.getElementById("carnetKmArrivee").value = entry.kmArrivee || "";
                 document.getElementById("carnetNomPilote").value = entry.nomPilote || "";
                 document.getElementById("carnetCommentGeneral").value = entry.commentaireGeneral || "";
                 document.getElementById("carnetCommentTechnique").value = entry.commentaireTechnique || "";
@@ -1869,8 +1856,6 @@
           document.getElementById("carnetEditFields").style.display = entry ? "block" : "none";
           document.getElementById("carnetEditEmptyMsg").style.display = entry ? "none" : "block";
           if (entry) {
-            document.getElementById("carnetKmDepart").value = entry.kmDepart || "";
-            document.getElementById("carnetKmArrivee").value = entry.kmArrivee || "";
             document.getElementById("carnetNomPilote").value = entry.nomPilote || "";
             document.getElementById("carnetCommentGeneral").value = entry.commentaireGeneral || "";
             document.getElementById("carnetCommentTechnique").value = entry.commentaireTechnique || "";
@@ -1888,8 +1873,6 @@
           action: "update_carnet_details",
           id: document.getElementById("carnetEditSortie").value,
           moyen: getPrimaryMoyenAbbrev(),
-          kmDepart: document.getElementById("carnetKmDepart").value.trim(),
-          kmArrivee: document.getElementById("carnetKmArrivee").value.trim(),
           nomPilote: document.getElementById("carnetNomPilote").value.trim(),
           commentaireGeneral: document.getElementById("carnetCommentGeneral").value.trim(),
           commentaireTechnique: document.getElementById("carnetCommentTechnique").value.trim(),
