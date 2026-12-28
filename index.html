@@ -1348,16 +1348,40 @@
             saveBtn.style.marginTop = "0";
             saveBtn.textContent = "Enregistrer";
             saveBtn.addEventListener("click", async () => {
-              const data = await callApi({
-                action: "save_reservation",
-                id: item.id,
-                places: parseInt(placesSelect.value, 10),
-                descriptif: descInput.value.trim(),
-              });
-              cachedRecords = data.records || [];
-              renderApp();
-              statusDiv.textContent = "Réservation enregistrée.";
+              const demandees = parseInt(placesSelect.value, 10);
+              try {
+                const data = await callApi({
+                  action: "save_reservation",
+                  id: item.id,
+                  places: demandees,
+                  descriptif: descInput.value.trim(),
+                });
+                cachedRecords = data.records || [];
+                renderApp();
+                statusDiv.textContent = "Réservation enregistrée.";
+              } catch (err) {
+                // 1. Message explicite bien visible pour l'utilisateur
+                const msg =
+                  err.message ||
+                  "Impossible d'enregistrer : le nombre de places disponibles a changé.";
+                alert(`Réservation non enregistrée\n\n${msg}\n\nLa liste va être actualisée.`);
+
+                // 2. Rafraîchissement automatique pour mettre à jour les places et le menu déroulant
+                try {
+                  const fresh = await callApi({ action: "list" });
+                  availableMoyens = fresh.moyens || availableMoyens;
+                  availableSkippers = fresh.availableSkippers || availableSkippers;
+                  capaciteMax = fresh.capaciteMax || capaciteMax;
+                  cachedRecords = fresh.records || [];
+                  renderApp();
+                } catch {
+                  // Ignore si le rafraîchissement échoue aussi (l'erreur réseau est déjà dans #status)
+                }
+
+                statusDiv.textContent = `Échec : ${msg}`;
+              }
             });
+
             actionsDiv.appendChild(saveBtn);
 
             if (myRes) {
