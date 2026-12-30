@@ -1531,34 +1531,46 @@
         const todayStr = getTodayLocalStr();
 
         if (!dateStr || dateStr < todayStr) {
-          statusDiv.textContent = "Erreur : La date ne peut pas être antérieure à aujourd’hui.";
+          const msg = "La date ne peut pas être antérieure à aujourd’hui.";
+          statusDiv.textContent = `Erreur : ${msg}`;
+          alert(`Création impossible\n\n${msg}`);
           return;
         }
         if (!lieuVal) {
-          statusDiv.textContent = "Erreur : Sélectionnez un lieu.";
+          const msg = "Sélectionnez un lieu.";
+          statusDiv.textContent = `Erreur : ${msg}`;
+          alert(`Création impossible\n\n${msg}`);
           return;
         }
         if (endStr <= startStr) {
-          statusDiv.textContent = "Erreur : L’heure de fin doit être postérieure à l’heure de début.";
+          const msg = "L’heure de fin doit être postérieure à l’heure de début.";
+          statusDiv.textContent = `Erreur : ${msg}`;
+          alert(`Création impossible\n\n${msg}`);
           return;
         }
 
-        const data = await callApi({
-          action: "create",
-          debut: toIsoWithOffset(dateStr, startStr),
-          fin: toIsoWithOffset(dateStr, endStr),
-          lieu: lieuVal,
-          skipper: skipperVal,
-          moyensUtilises: [getPrimaryMoyenAbbrev()],
-          commentaire: document.getElementById("addComment").value.trim(),
-        });
+        try {
+          const data = await callApi({
+            action: "create",
+            debut: toIsoWithOffset(dateStr, startStr),
+            fin: toIsoWithOffset(dateStr, endStr),
+            lieu: lieuVal,
+            skipper: skipperVal,
+            moyensUtilises: [getPrimaryMoyenAbbrev()],
+            commentaire: document.getElementById("addComment").value.trim(),
+          });
 
-        cachedRecords = data.records || [];
-        renderApp();
-        e.target.reset();
-        initOrganizerForms();
-        document.querySelectorAll("#orgControls .panel").forEach((p) => p.classList.remove("active"));
-        statusDiv.textContent = "Sortie créée et notifications envoyées.";
+          cachedRecords = data.records || [];
+          renderApp();
+          e.target.reset();
+          initOrganizerForms();
+          document.querySelectorAll("#orgControls .panel").forEach((p) => p.classList.remove("active"));
+          statusDiv.textContent = "Sortie créée et notifications envoyées.";
+        } catch (err) {
+          const msg = err.message || "Création refusée par le serveur.";
+          statusDiv.textContent = `Erreur : ${msg}`;
+          alert(`Sortie non créée\n\n${msg}`);
+        }
       });
 
       editForm.addEventListener("submit", async (e) => {
@@ -1571,25 +1583,33 @@
         const skipperVal = document.getElementById("editSkipper").value;
 
         if (!dateStr || !lieuVal || endStr <= startStr) {
-          statusDiv.textContent = "Erreur : Vérifiez les horaires et le lieu.";
+          const msg = "Vérifiez les horaires et le lieu.";
+          statusDiv.textContent = `Erreur : ${msg}`;
+          alert(`Modification impossible\n\n${msg}`);
           return;
         }
 
-        const data = await callApi({
-          action: "update",
-          id: document.getElementById("editId").value,
-          debut: toIsoWithOffset(dateStr, startStr),
-          fin: toIsoWithOffset(dateStr, endStr),
-          lieu: lieuVal,
-          skipper: skipperVal,
-          moyensUtilises: [getPrimaryMoyenAbbrev()],
-          commentaire: document.getElementById("editComment").value.trim(),
-        });
+        try {
+          const data = await callApi({
+            action: "update",
+            id: document.getElementById("editId").value,
+            debut: toIsoWithOffset(dateStr, startStr),
+            fin: toIsoWithOffset(dateStr, endStr),
+            lieu: lieuVal,
+            skipper: skipperVal,
+            moyensUtilises: [getPrimaryMoyenAbbrev()],
+            commentaire: document.getElementById("editComment").value.trim(),
+          });
 
-        cachedRecords = data.records || [];
-        renderApp();
-        document.querySelectorAll("#orgControls .panel").forEach((p) => p.classList.remove("active"));
-        statusDiv.textContent = "Sortie mise à jour.";
+          cachedRecords = data.records || [];
+          renderApp();
+          document.querySelectorAll("#orgControls .panel").forEach((p) => p.classList.remove("active"));
+          statusDiv.textContent = "Sortie mise à jour.";
+        } catch (err) {
+          const msg = err.message || "Modification refusée par le serveur.";
+          statusDiv.textContent = `Erreur : ${msg}`;
+          alert(`Modification non enregistrée\n\n${msg}`);
+        }
       });
 
       document.getElementById("deleteForm").addEventListener("submit", async (e) => {
@@ -1762,7 +1782,7 @@
         });
       }
 
-      document.getElementById("toggleCarnetAddBtn").addEventListener("click", () => {
+       document.getElementById("toggleCarnetAddBtn").addEventListener("click", () => {
         const panel = document.getElementById("panelCarnetAdd");
         document.getElementById("panelCarnetEdit").classList.remove("active");
         document.getElementById("panelCarnetDel").classList.remove("active");
@@ -1771,11 +1791,20 @@
         panel.classList.toggle("active", willOpen);
         if (willOpen) {
           const abbrev = getPrimaryMoyenAbbrev();
+          const abbrevLower = String(abbrev || "").toLowerCase();
           document.getElementById("carnetAddMoyen").value = abbrev;
+
           const todayStr = getTodayLocalStr();
-          const cands = cachedRecords.filter((r) => splitIsoToLocal(r.debut).date === todayStr);
+          // Filtre : sorties du jour qui ne sont pas encore dans Carnets de bord
+          const cands = cachedRecords.filter((r) => {
+            if (splitIsoToLocal(r.debut).date !== todayStr) return false;
+            const key = `${String(r.id).toLowerCase()}::${abbrevLower}`;
+            return !cachedExistingCarnetKeys.includes(key);
+          });
+
           const opts = cands.map((r) => ({ value: r.id, label: r.nomSortie }));
           opts.push({ value: "autre", label: "Autre (saisie manuelle)" });
+
           renderCustomSelect({
             containerId: "carnetAddSortiePicker",
             hiddenInputId: "carnetAddSortie",
@@ -1783,10 +1812,12 @@
             placeholder: "-- Sélectionnez une sortie --",
             selectedValue: opts[0].value,
             onChange: (v) => {
-              document.getElementById("carnetAutreFields").style.display = v === "autre" ? "block" : "none";
+              document.getElementById("carnetAutreFields").style.display =
+                v === "autre" ? "block" : "none";
             },
           });
-          document.getElementById("carnetAutreFields").style.display = opts[0].value === "autre" ? "block" : "none";
+          document.getElementById("carnetAutreFields").style.display =
+            opts[0].value === "autre" ? "block" : "none";
         }
       });
 
@@ -1919,11 +1950,13 @@
           moyen: getPrimaryMoyenAbbrev(),
         });
         cachedDernieresSortiesCarnets = data.dernieresSortiesCarnets || [];
+        cachedExistingCarnetKeys = data.existingCarnetKeys || []; // <-- à ajouter
         cachedTodayCarnetEntries = data.todayCarnetEntries || [];
         cachedDeletableCarnetEntries = data.deletableCarnetEntries || [];
         renderDernieresSortiesCarnets(cachedDernieresSortiesCarnets);
         document.getElementById("panelCarnetDel").classList.remove("active");
         statusDiv.textContent = "Sortie supprimée du carnet.";
+
       });
 
       document.getElementById("toggleCarnetFullBtn").addEventListener("click", async () => {
